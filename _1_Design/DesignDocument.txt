@@ -1,0 +1,45 @@
+
+[Pages]
+
+Login Page
+    -> Create Account Page
+
+Account Summary Page
+    -> Profile Page
+    -> About Page
+
+
+[Data/Models]
+
+Customer
+    CustomerID                      GUID
+    Name                            String (255 char limit)
+    TimeCreated                     DateTime
+
+ProfilePic
+    ProfilePicID                    GUID
+    UserAccountItBelongsToID        GUID
+    ImageURL                        String (char limit possibly?)
+
+UserAccount
+    UserAccountID                   GUID
+    CustomerItBelongsToID           GUID
+    UserAccountLoginName            String (255 char limit)
+    Password                        String (limit please? -> Hashed
+                                            with ASP.NET Core 
+                                            hashing)
+
+BankAccount
+    BankAccountID                   GUID
+    CustomerItBelongsToID           GUID
+    TimeCreated                     DateTime
+
+AccountTransaction
+    AccountTransactionID           GUID
+    BankAccountItBelongsToID       GUID
+    Amount                         Decimal (Use Data Driven Design, 
+                                            validation at the model 
+                                            level please)
+    TransactionTimeItHappened      DateTime
+    TrackingNumber                 String (easier to use tracking 
+                                        number for customer support)

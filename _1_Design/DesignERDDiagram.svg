@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <style>
+      .background { fill: #f6f8fb; }
+      .title { fill: #172033; font: 700 34px Arial, sans-serif; }
+      .subtitle { fill: #64748b; font: 16px Arial, sans-serif; }
+      .entity { fill: #ffffff; stroke: #94a3b8; stroke-width: 2; }
+      .entity-header { fill: #173f6d; }
+      .entity-name { fill: #ffffff; font: 700 20px Arial, sans-serif; }
+      .field { fill: #25324a; font: 15px Arial, sans-serif; }
+      .key { fill: #b45309; font: 700 13px Arial, sans-serif; }
+      .type { fill: #64748b; font: 14px Arial, sans-serif; text-anchor: end; }
+      .divider { stroke: #e2e8f0; stroke-width: 1; }
+      .relationship { fill: none; stroke: #475569; stroke-width: 2.5; }
+      .crow { fill: none; stroke: #475569; stroke-width: 2.5; }
+      .optional { fill: #f6f8fb; stroke: #475569; stroke-width: 2.5; }
+      .relationship-label { fill: #475569; font: 14px Arial, sans-serif; }
+      .legend { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .legend-text { fill: #475569; font: 14px Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect class="background" width="1400" height="900"/>
+  <text class="title" x="70" y="65">IntraBank Entity Relationship Diagram</text>
+  <text class="subtitle" x="70" y="95">Initial data model</text>
+
+  <!-- Relationships -->
+  <path class="relationship" d="M 550 285 L 390 285 L 390 350"/>
+  <line class="crow" x1="540" y1="276" x2="540" y2="294"/>
+  <line class="crow" x1="548" y1="276" x2="548" y2="294"/>
+  <line class="crow" x1="381" y1="338" x2="399" y2="338"/>
+  <line class="crow" x1="381" y1="346" x2="399" y2="346"/>
+  <text class="relationship-label" x="398" y="305">has login</text>
+
+  <path class="relationship" d="M 285 570 L 285 650"/>
+  <line class="crow" x1="276" y1="578" x2="294" y2="578"/>
+  <line class="crow" x1="276" y1="586" x2="294" y2="586"/>
+  <circle class="optional" cx="285" cy="632" r="6"/>
+  <line class="crow" x1="276" y1="644" x2="294" y2="644"/>
+  <text class="relationship-label" x="309" y="625">has</text>
+
+  <path class="relationship" d="M 850 285 L 1010 285 L 1010 350"/>
+  <line class="crow" x1="852" y1="276" x2="852" y2="294"/>
+  <line class="crow" x1="860" y1="276" x2="860" y2="294"/>
+  <circle class="optional" cx="1010" cy="326" r="6"/>
+  <path class="crow" d="M 1000 348 L 1010 338 L 1020 348 M 1010 338 L 1010 350"/>
+  <text class="relationship-label" x="918" y="305">owns</text>
+
+  <path class="relationship" d="M 1010 570 L 1010 650"/>
+  <line class="crow" x1="1001" y1="578" x2="1019" y2="578"/>
+  <line class="crow" x1="1001" y1="586" x2="1019" y2="586"/>
+  <circle class="optional" cx="1010" cy="626" r="6"/>
+  <path class="crow" d="M 1000 648 L 1010 638 L 1020 648 M 1010 638 L 1010 650"/>
+  <text class="relationship-label" x="1035" y="625">records</text>
+
+  <!-- Customer -->
+  <g>
+    <rect class="entity" x="550" y="150" width="300" height="135" rx="8"/>
+    <path class="entity-header" d="M 558 150 H 842 A 8 8 0 0 1 850 158 V 195 H 550 V 158 A 8 8 0 0 1 558 150 Z"/>
+    <text class="entity-name" x="570" y="180">Customer</text>
+    <line class="divider" x1="550" y1="195" x2="850" y2="195"/>
+    <text class="key" x="570" y="220">PK</text>
+    <text class="field" x="605" y="220">CustomerID</text>
+    <text class="type" x="830" y="220">GUID</text>
+    <text class="field" x="570" y="245">Name</text>
+    <text class="type" x="830" y="245">String(255)</text>
+    <text class="field" x="570" y="270">TimeCreated</text>
+    <text class="type" x="830" y="270">DateTime</text>
+  </g>
+
+  <!-- UserAccount -->
+  <g>
+    <rect class="entity" x="90" y="350" width="390" height="220" rx="8"/>
+    <path class="entity-header" d="M 98 350 H 472 A 8 8 0 0 1 480 358 V 395 H 90 V 358 A 8 8 0 0 1 98 350 Z"/>
+    <text class="entity-name" x="110" y="380">UserAccount</text>
+    <line class="divider" x1="90" y1="395" x2="480" y2="395"/>
+    <text class="key" x="110" y="425">PK</text>
+    <text class="field" x="145" y="425">UserAccountID</text>
+    <text class="type" x="460" y="425">GUID</text>
+    <text class="key" x="110" y="460">FK</text>
+    <text class="field" x="145" y="460">CustomerItBelongsToID</text>
+    <text class="type" x="460" y="460">GUID</text>
+    <text class="field" x="110" y="500">UserAccountLoginName</text>
+    <text class="type" x="460" y="500">String(255)</text>
+    <text class="field" x="110" y="535">PasswordHash</text>
+    <text class="type" x="460" y="535">Hashed String</text>
+  </g>
+
+  <!-- ProfilePic -->
+  <g>
+    <rect class="entity" x="90" y="650" width="390" height="170" rx="8"/>
+    <path class="entity-header" d="M 98 650 H 472 A 8 8 0 0 1 480 658 V 695 H 90 V 658 A 8 8 0 0 1 98 650 Z"/>
+    <text class="entity-name" x="110" y="680">ProfilePic</text>
+    <line class="divider" x1="90" y1="695" x2="480" y2="695"/>
+    <text class="key" x="110" y="725">PK</text>
+    <text class="field" x="145" y="725">ProfilePicID</text>
+    <text class="type" x="460" y="725">GUID</text>
+    <text class="key" x="110" y="760">FK</text>
+    <text class="field" x="145" y="760">UserAccountItBelongsToID</text>
+    <text class="type" x="460" y="760">GUID</text>
+    <text class="field" x="110" y="795">ImageURL</text>
+    <text class="type" x="460" y="795">String</text>
+  </g>
+
+  <!-- BankAccount -->
+  <g>
+    <rect class="entity" x="920" y="350" width="390" height="220" rx="8"/>
+    <path class="entity-header" d="M 928 350 H 1302 A 8 8 0 0 1 1310 358 V 395 H 920 V 358 A 8 8 0 0 1 928 350 Z"/>
+    <text class="entity-name" x="940" y="380">BankAccount</text>
+    <line class="divider" x1="920" y1="395" x2="1310" y2="395"/>
+    <text class="key" x="940" y="425">PK</text>
+    <text class="field" x="975" y="425">BankAccountID</text>
+    <text class="type" x="1290" y="425">GUID</text>
+    <text class="key" x="940" y="460">FK</text>
+    <text class="field" x="975" y="460">CustomerItBelongsToID</text>
+    <text class="type" x="1290" y="460">GUID</text>
+    <text class="field" x="940" y="500">TimeCreated</text>
+    <text class="type" x="1290" y="500">DateTime</text>
+  </g>
+
+  <!-- AccountTransaction -->
+  <g>
+    <rect class="entity" x="850" y="650" width="460" height="220" rx="8"/>
+    <path class="entity-header" d="M 858 650 H 1302 A 8 8 0 0 1 1310 658 V 695 H 850 V 658 A 8 8 0 0 1 858 650 Z"/>
+    <text class="entity-name" x="870" y="680">AccountTransaction</text>
+    <line class="divider" x1="850" y1="695" x2="1310" y2="695"/>
+    <text class="key" x="870" y="725">PK</text>
+    <text class="field" x="905" y="725">AccountTransactionID</text>
+    <text class="type" x="1290" y="725">GUID</text>
+    <text class="key" x="870" y="760">FK</text>
+    <text class="field" x="905" y="760">BankAccountItBelongsToID</text>
+    <text class="type" x="1290" y="760">GUID</text>
+    <text class="field" x="870" y="795">Amount</text>
+    <text class="type" x="1290" y="795">Decimal</text>
+    <text class="field" x="870" y="825">TransactionTimeItHappened</text>
+    <text class="type" x="1290" y="825">DateTime</text>
+    <text class="field" x="870" y="855">TrackingNumber</text>
+    <text class="type" x="1290" y="855">String</text>
+  </g>
+
+  <!-- Legend -->
+  <g>
+    <rect class="legend" x="550" y="370" width="300" height="145" rx="8"/>
+    <text class="field" x="570" y="400">Crow's-foot cardinality</text>
+    <text class="legend-text" x="570" y="430">||</text>
+    <text class="legend-text" x="625" y="430">exactly one</text>
+    <text class="legend-text" x="570" y="460">○|</text>
+    <text class="legend-text" x="625" y="460">zero or one</text>
+    <text class="legend-text" x="570" y="490">○&lt;</text>
+    <text class="legend-text" x="625" y="490">zero or many</text>
+  </g>
+</svg>
