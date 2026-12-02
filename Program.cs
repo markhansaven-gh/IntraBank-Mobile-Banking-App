@@ -1,8 +1,20 @@
+using IntraBank.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+string connectionString = builder.Configuration.GetConnectionString("IntraBankConnection")
+    ?? throw new InvalidOperationException(
+        "The IntraBank database connection string is missing!");
+
+builder.Services.AddDbContext<IntraBankDbContext>(options =>
+{
+   options.UseSqlServer(connectionString); 
+});
 
 var app = builder.Build();
 
