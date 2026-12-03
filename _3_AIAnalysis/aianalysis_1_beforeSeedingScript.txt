@@ -1,0 +1,38 @@
+--------------------------------------
+
+The final touches before we have Codex 
+create the seeding script:
+
+--------------------------------------
+
+Finish transaction rules
+- Description: required, minimum 20 characters, maximum 1020.
+- Amount: allow positive and negative values, but reject zero.
+- For strict SQL enforcement, these need check constraints in IntraBankDbContext.cs.
+
+    CHECK, applied.
+
+Add database uniqueness rules
+- UserAccountLoginName must be unique.
+- TrackingNumber must be unique.
+- These become unique indexes configured in IntraBankDbContext.cs.
+
+    CHECK, I asked it to apply this into the constraints files. 
+
+Restrict bank-account types
+- Your explicit name BankAccountType bankAccountType is valid.
+- SQL Server cannot automatically read the current C# enum at runtime.
+- When a new enum value is added, we must update the constraint 
+through another migration.
+
+
+
+Decide password handling
+- Hashing is not ordinary validation—it is a security transformation.
+- The seeder must hash each test password before storing it in PasswordHash.
+
+
+    CHECK, we implemented a static method that will take in a string, 
+    hash it and send back the hash so it's available for our seeding script. 
+
+-------------------------------------
