@@ -15,7 +15,11 @@ namespace IntraBank.Models
         [Precision(18,2)]
         public decimal Amount { get; set; }
 
-        public DateTime TransactionTimeItHappened { get; set; } = DateTime.UtcNow;
+        public DateTime TimeItHappened { get; set; } = DateTime.UtcNow;
+
+        [Required]
+        [MaxLength(1020)]
+        public string Description { get; set; } = String.Empty;
 
         [Required]
         [MaxLength(255)]

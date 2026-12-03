@@ -14,7 +14,12 @@ namespace IntraBank.Data
                 return;
             }
 
+
+            // Seeding script goes here?
             // Add initial data through context.Customers, etc...
+            
+
+
             await intraBankDbContext.SaveChangesAsync();
         }
     }

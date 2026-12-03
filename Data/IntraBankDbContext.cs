@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using IntraBank.Models;
+using IntraBank.Data.Constraints;
 
 namespace IntraBank.Data
 {
@@ -21,7 +22,19 @@ namespace IntraBank.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            // These constraints work as a sort of validation 
+                // layer when models are created.
+            modelBuilder.ApplyConfiguration(
+                new UserAccountConstraints());
+            modelBuilder.ApplyConfiguration(
+                new ProfilePicConstraints());
+            modelBuilder.ApplyConfiguration(
+                new BankAccountConstraints());
+            modelBuilder.ApplyConfiguration(
+                new AccountTransactionConstraints());
         }
+
     }
 
 }

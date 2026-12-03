@@ -1,0 +1,74 @@
+
+
+[THE FIRST PROMPT]
+NOTE:
+This prompt was changed to 10
+to conserve credits, as the 
+AI 
+
+In order to properly seed the 
+data, we need to have like 30 
+test images, so royalty free
+images of people in business 
+casual and business suits. 
+You can also generate the images
+if you'd like or can't 
+find enough of them or it's
+more efficient. Whatever method
+is more efficient for this.
+
+They need to be placed within this 
+directory: 
+wwwroot/profile-images
+
+
+
+[THE SEEDING SCRIPT PROMPT]
+Data/IntraBankDbSeedingScript.cs
+
+Within this file, can you write out 
+the seeding script, now that 
+we have our SQL relationship 
+configuration method written 
+here: 
+
+Data/IntraBankDbContext.cs
+
+5 Customers
+    + Customers have 1 or 2 
+    bank accounts, sometimes 
+    of the 'savings' 
+    type out of 'checking' or 
+    'savings' types.
+        + For those bank accounts,
+        create 2 to 8 transactions.
+        I've had to modify 
+        the Transaction.cs model, 
+        to add in transaction description
+        so you can add a description
+        to every transaction. Please
+        check if this is 
+        written properly. 
+    + Customers have 
+    a single UserAccount, Customers
+    must also REQUIRE a UserAccount,
+    I'm not sure if this is 
+    done within the DbContext script:
+    IntraBankDbContext.cs
+    If it's necessary there, please 
+    put the code in and comment it 
+    and tell me that you put it 
+    there, point me towards it so 
+    I can read and review it. 
+    + Each UserAccount must have
+    one ProfilePic as well. 
+
+
+    BEFORE you go ahead and do 
+    all of this, please give 
+    me notes on any places 
+    in where I left gaps.
+    Our seeding script needs 
+    to be as air tight as 
+    possible, or should I say 
+    strict.
