@@ -22,9 +22,16 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    using IServiceScope serviceScope = app.Services.CreateScope();
+    IntraBankDbContext intraBankDbContext =
+        serviceScope.ServiceProvider
+            .GetRequiredService<IntraBankDbContext>();
+
+    await IntraBankDbSeedingScript.SeedAsync(intraBankDbContext);
 }
 
 app.UseHttpsRedirection();
-
+app.UseStaticFiles();
 
 app.Run();
