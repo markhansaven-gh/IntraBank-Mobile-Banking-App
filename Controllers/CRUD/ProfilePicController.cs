@@ -44,7 +44,8 @@ namespace IntraBank.Controllers.CRUD
                 return Conflict("That user account already has a profile picture.");
             }
 
-            ProfilePicValidationResult profilePicValidationResult = _profilePicValidationService.ValidateProfilePic(
+            ProfilePicValidationResult profilePicValidationResult = 
+                    _profilePicValidationService.ValidateProfilePic(
                     profilePicDTOs_Create.ImageURL);
 
             if (profilePicValidationResult.IsValid == false)
