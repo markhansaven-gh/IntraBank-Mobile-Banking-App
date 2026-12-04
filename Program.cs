@@ -1,4 +1,8 @@
 using IntraBank.Data;
+using IntraBank.Models;
+using IntraBank.Services.Hashing;
+using IntraBank.Services.Validation.UserAccount;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +21,10 @@ builder.Services.AddDbContext<IntraBankDbContext>(options =>
 });
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<PasswordValidationService>();
+builder.Services.AddScoped<PasswordHashingService>();
+builder.Services.AddScoped<IPasswordHasher<UserAccount>,
+    PasswordHasher<UserAccount>>();
 
 var app = builder.Build();
 
