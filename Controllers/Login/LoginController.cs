@@ -1,12 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using IntraBank.DTOs.Login;
-using Microsoft.AspNetCore.Components;
 using IntraBank.Data;
 using IntraBank.Services.Validation.UserAccount;
 
-namespace IntraBank.Login
+namespace IntraBank.Controllers.Login
 {
     
+    [Route("api/[controller]")]
     [ApiController]
     public class LoginController : ControllerBase
     {
@@ -16,9 +16,8 @@ namespace IntraBank.Login
         private readonly IntraBankDbContext _dbContext;
         private readonly PasswordValidationService _passwordValidationService;
 
-        [ApiController]
-        [Route("api/[controller]")]
-        public LoginController(IntraBankDbContext dbContext
+        
+        public LoginController(IntraBankDbContext dbContext,
             PasswordValidationService passwordValidationService)
         {
             _dbContext                  = dbContext;
@@ -35,13 +34,16 @@ namespace IntraBank.Login
             // Validate it before checking it. 
 
 
-            // Check it...
+            // Check it against database.
 
 
-            // If password and username matches the database, 
-            // we send back the JWT session token.
+            // Generate JWT token
 
-            Ok("Logged in here.");
+
+            // return JWT token response DTO.
+
+
+            return Ok("Logged in here.");
 
         }
 

@@ -1,12 +1,37 @@
 
+---------------------------------------------------------------------
 
     [ Back End ]
-    1. CRUD controllers
-    2. Validation layer
-    3. Postman testing
-    4. Login/JWT session
+    1. CRUD controllers         CHECK
+    2. Validation layer         IN THE CRUD CONTROLLERS
+    3. Postman testing          CHECK
+    4. Login/JWT session        CURRENT TODO
+
+        + Attributes on login 
+            request DTO properties     CHECK
+        + Create the response DTO.         
+        + Add password verification 
+            to the existing hashing 
+            service.
+        + Create the JWT configuration.
+        + Create the JWT token service.
+        + Register authentication and 
+            services in Program.cs.
+        + Finish LoginController.
+        + Add [Authorize] to a test 
+            endpoint.
+        + Test login in Postman.
+        + Test authorized, 
+            missing-token, and 
+            invalid-token requests.
+
     5. Postman testing
     6. Finalize
+
+        + Write the Readme out in a completed form, can be simple 
+            but should be professional and complete.
+
+----------------------------------------------------------------------
 
     [ Front End ]
     1. Create HTML/CSS pages, Login, Create Account, 
@@ -16,3 +41,5 @@
                         this particular project)
     2. Create Angular Project
     3. Implement It
+
+----------------------------------------------------------------------
