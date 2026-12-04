@@ -1,6 +1,7 @@
 using IntraBank.Data;
 using IntraBank.Models;
 using IntraBank.Services.Hashing;
+using IntraBank.Services.Validation.ProfilePic;
 using IntraBank.Services.Validation.UserAccount;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,7 @@ builder.Services.AddDbContext<IntraBankDbContext>(options =>
 builder.Services.AddControllers();
 builder.Services.AddScoped<PasswordValidationService>();
 builder.Services.AddScoped<PasswordHashingService>();
+builder.Services.AddScoped<ProfilePicValidationService>();
 builder.Services.AddScoped<IPasswordHasher<UserAccount>,
     PasswordHasher<UserAccount>>();
 

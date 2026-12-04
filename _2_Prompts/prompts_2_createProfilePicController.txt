@@ -1,0 +1,6 @@
+I created the CustomersController and UserAccountController. 
+
+Now please create the ProfilePic controller, but do make sure there is 
+a new validation Service in Services/Validation/ProfilePic/ProfilePicValidationService.cs. 
+We need to make sure that the profile pic does indeed exist, otherwise throw
+an error that the front end can process and react to.
