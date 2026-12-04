@@ -1,5 +1,5 @@
 using IntraBank.Data;
-using IntraBank.DTOs.ProfilePic;
+using IntraBank.DTOs.CRUD.ProfilePic;
 using IntraBank.Models;
 using IntraBank.Services.Validation.ProfilePic;
 using Microsoft.AspNetCore.Mvc;

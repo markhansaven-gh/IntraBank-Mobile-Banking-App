@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using BankAccountModel = IntraBank.Models.BankAccount;
 
-namespace IntraBank.DTOs.BankAccount
+namespace IntraBank.DTOs.CRUD.BankAccount
 {
     public class BankAccountDTOs_Read
     {

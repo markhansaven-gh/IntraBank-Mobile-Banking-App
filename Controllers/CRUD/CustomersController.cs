@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
-using IntraBank.DTOs.Customer;
+using IntraBank.DTOs.CRUD.Customer;
 using IntraBank.Models;
 using IntraBank.Data;
 
