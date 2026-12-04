@@ -8,8 +8,9 @@
     4. Login/JWT session        CURRENT TODO
 
         + Attributes on login 
-            request DTO properties     CHECK
-        + Create the response DTO.         
+            request DTO properties      CHECK
+        + Create the response DTO
+            class.                      CHECK
         + Add password verification 
             to the existing hashing 
             service.
