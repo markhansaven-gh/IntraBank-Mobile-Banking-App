@@ -64,3 +64,12 @@ AccountTransaction
     indentification, with AccountTransactions also 
     containing an easier to read tracking number
     for customer service and others to identify.
+
+
+[Overview]
+
+page: login to account              -> Login
+page: create account                -> Create Account
+page: account overview              -> list bank accounts
+page:  account transactions         -> list account trasnactions
+page: profile page                  -> show user account information

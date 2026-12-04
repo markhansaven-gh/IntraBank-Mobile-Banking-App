@@ -6,7 +6,7 @@ using IntraBank.DTOs.UserAccount;
 using IntraBank.Services.Validation.UserAccount;
 using IntraBank.Services.Hashing;
 
-namespace IntraBank.Controllers
+namespace IntraBank.Controllers.CRUD
 {
     
     [Route("api/[controller]")]
