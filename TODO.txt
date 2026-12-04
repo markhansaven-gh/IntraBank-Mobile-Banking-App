@@ -14,7 +14,7 @@
         + Add password verification 
             to the existing hashing 
             service.                    CHECK
-        + Create the JWT configuration.
+        + Create the JWT configuration. CHECK
         + Create the JWT token service.
         + Register authentication and 
             services in Program.cs.

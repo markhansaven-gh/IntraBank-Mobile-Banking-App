@@ -1,4 +1,4 @@
-namespace IntraBank.Services.JWT
+namespace IntraBank.JWT.Services
 {
     
     public class JWTService
