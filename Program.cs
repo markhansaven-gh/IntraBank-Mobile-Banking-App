@@ -16,6 +16,8 @@ builder.Services.AddDbContext<IntraBankDbContext>(options =>
    options.UseSqlServer(connectionString); 
 });
 
+builder.Services.AddControllers();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -30,6 +32,9 @@ if (app.Environment.IsDevelopment())
 
     await IntraBankDbSeedingScript.SeedAsync(intraBankDbContext);
 }
+
+
+app.MapControllers();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();

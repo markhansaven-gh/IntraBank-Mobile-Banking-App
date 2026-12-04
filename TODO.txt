@@ -1,0 +1,18 @@
+
+
+    [ Back End ]
+    1. CRUD controllers
+    2. Validation layer
+    3. Postman testing
+    4. Login/JWT session
+    5. Postman testing
+    6. Finalize
+
+    [ Front End ]
+    1. Create HTML/CSS pages, Login, Create Account, 
+                        Account Summary and Transaction Summary,
+                        Profile Page
+                        (use bootstrap and agentic AI to go faster for 
+                        this particular project)
+    2. Create Angular Project
+    3. Implement It
