@@ -18,26 +18,32 @@
         + Create the JWT token service. CHECK
         + Register authentication and   CHECK
             services in Program.cs.
-        + Finish LoginController.       
+        + Finish LoginController.       CHECK
 
-            ++ Inject PasswordHashingService and JWTService alongside 
+            ++ Inject PasswordHashingService and JWTService alongside           CHECK
                 the database context.
-            ++ Let [ApiController] validate the DTO attributes automatically.
-            ++ Find the UserAccount by UserAccountLoginName using SingleOrDefaultAsync.
-            ++ If the account is missing, return 401 Unauthorized.
-            ++ Call PasswordHashingService.VerifyPassword(...).
-            ++ If verification fails, return the same generic 401 response—this avoids revealing whether a username exists.
-            ++ Call JWTService.GenerateToken(foundUserAccount).
-            ++ Return the resulting ResponseLoginDTO with 200 OK.
+            ++ Let [ApiController] validate the DTO attributes automatically.   CHECK  
+            ++ Find the UserAccount by UserAccountLoginName using               CHECK
+                SingleOrDefaultAsync.
+            ++ If the account is missing, return 401 Unauthorized.              CHECK
+            ++ Call PasswordHashingService.VerifyPassword(...).                 CHECK
+            ++ If verification fails, return the same generic 401   
+                response—this avoids revealing whether a username exists.       CHECK
+            ++ Call JWTService.GenerateToken(foundUserAccount).                 CHECK
+            ++ Return the resulting ResponseLoginDTO with 200 OK.               CHECK
 
+
+
+    5. Postman testing
+
+        + Test CRUD Controllers
         + Add [Authorize] to a test 
-            endpoint.
+            endpoints.
         + Test login in Postman.
         + Test authorized, 
             missing-token, and 
             invalid-token requests.
 
-    5. Postman testing
     6. Finalize
 
         + Write the Readme out in a completed form, can be simple 
