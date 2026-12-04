@@ -1,0 +1,7 @@
+SELECT TOP (1000) [AccountTransactionID]
+      ,[BankAccountItBelongsToID]
+      ,[Amount]
+      ,[TimeItHappened]
+      ,[Description]
+      ,[TrackingNumber]
+  FROM [IntraBankDb].[dbo].[AccountTransactions]

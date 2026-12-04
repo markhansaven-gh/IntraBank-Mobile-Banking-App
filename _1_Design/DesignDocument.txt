@@ -43,3 +43,24 @@ AccountTransaction
     TransactionTimeItHappened      DateTime
     TrackingNumber                 String (easier to use tracking 
                                         number for customer support)
+
+
+[Api]
+
+    The Api contains Controllers that handle 
+    Http CRUD operations for each model: 
+
+    Customer
+    UserAccount
+    ProfilePic
+    BankAccount
+    AccountTransaction
+
+    We use the HTTP protocol, 
+        POST (Create), GET (Read), 
+        PUT (Update), DELETE (Delete).
+
+    Each model as seen above uses Guids for unique 
+    indentification, with AccountTransactions also 
+    containing an easier to read tracking number
+    for customer service and others to identify.
