@@ -38,8 +38,8 @@ namespace IntraBank.Services.Validation.ProfilePic
                     "The profile picture URL cannot contain a query string or fragment.");
             }
 
-            string fileName = Path.GetFileName(imageURL);
-            string requiredImageURL = $"/profile-images/{fileName}";
+            string fileName             = Path.GetFileName(imageURL);
+            string requiredImageURL     = $"/profile-images/{fileName}";
 
             if (String.IsNullOrWhiteSpace(fileName) ||
                 String.Equals(imageURL, requiredImageURL,
@@ -50,8 +50,8 @@ namespace IntraBank.Services.Validation.ProfilePic
                     "The profile picture URL must point directly to a file in /profile-images.");
             }
 
-            string imageFileExtension = Path.GetExtension(fileName);
-            bool imageFileExtensionIsAllowed =
+            string imageFileExtension           = Path.GetExtension(fileName);
+            bool imageFileExtensionIsAllowed    =
                 _allowedImageFileExtensions.Contains(
                     imageFileExtension,
                     StringComparer.OrdinalIgnoreCase);
