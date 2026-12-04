@@ -4,7 +4,7 @@ using IntraBank.DTOs.Customer;
 using IntraBank.Models;
 using IntraBank.Data;
 
-namespace IntraBank.Controllers
+namespace IntraBank.Controllers.CRUD
 {
     
     [Route("api/[controller]")]

@@ -4,7 +4,7 @@ using IntraBank.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace IntraBank.Controllers
+namespace IntraBank.Controllers.CRUD
 {
     [Route("api/[controller]")]
     [ApiController]
