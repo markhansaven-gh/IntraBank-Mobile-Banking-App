@@ -13,7 +13,7 @@
             class.                      CHECK
         + Add password verification 
             to the existing hashing 
-            service.
+            service.                    CHECK
         + Create the JWT configuration.
         + Create the JWT token service.
         + Register authentication and 

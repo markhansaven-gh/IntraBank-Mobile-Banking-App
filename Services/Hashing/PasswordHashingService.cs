@@ -4,9 +4,13 @@ using Microsoft.AspNetCore.Identity;
 namespace IntraBank.Services.Hashing
 {
     
-
     public class PasswordHashingService
     {
+
+
+        // Dependency inject Asp Net Core's built in 
+            // password hashing service so we can write
+            // the method to hash the password. 
         private readonly IPasswordHasher<UserAccount> _passwordHasher;
 
         public PasswordHashingService(
@@ -16,7 +20,7 @@ namespace IntraBank.Services.Hashing
         }
         
         // Validation of the password happens before this service hashes, 
-        // so we can assume that the password is here validated:
+            // so we can assume that the password is here validated:
         public string HashPassword(string incomingNonHashedPasswordStr)
         {
             if (String.IsNullOrWhiteSpace(incomingNonHashedPasswordStr))
@@ -31,6 +35,32 @@ namespace IntraBank.Services.Hashing
             return _passwordHasher.HashPassword(
                 userAccountForHashing,
                 incomingNonHashedPasswordStr);
+        }
+
+        // Password verification requires we 
+        public bool VerifyPassword(UserAccount userAccount,
+            string incomingNonHashedPasswordStr)
+        {
+            
+            if (String.IsNullOrWhiteSpace(incomingNonHashedPasswordStr))
+            {
+                return false;
+            }
+
+           // This uses ASP.NET Core's PasswordHasher<UserAccount>, 
+           // registered in
+            // Program.cs as the implementation of 
+            // IPasswordHasher<UserAccount>:
+            PasswordVerificationResult passwordVerificationResult =
+                _passwordHasher.VerifyHashedPassword(
+                    userAccount,
+                    userAccount.PasswordHash,
+                    incomingNonHashedPasswordStr
+                    );
+
+            return passwordVerificationResult != 
+                    PasswordVerificationResult.Failed;
+
         }
 
     }
