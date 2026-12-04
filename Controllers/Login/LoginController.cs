@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using IntraBank.DTOs.Login;
 using IntraBank.Data;
 using IntraBank.Services.Validation.UserAccount;
+using IntraBank.Services.Hashing;
 
 namespace IntraBank.Controllers.Login
 {
@@ -15,13 +16,16 @@ namespace IntraBank.Controllers.Login
 
         private readonly IntraBankDbContext _dbContext;
         private readonly PasswordValidationService _passwordValidationService;
+        private readonly PasswordHashingService _passwordHashingService;
 
         
         public LoginController(IntraBankDbContext dbContext,
-            PasswordValidationService passwordValidationService)
+            PasswordValidationService passwordValidationService,
+            PasswordHashingService passwordHashingService)
         {
             _dbContext                  = dbContext;
             _passwordValidationService  = passwordValidationService;
+            _passwordHashingService     = passwordHashingService;
         }
 
 
@@ -32,7 +36,7 @@ namespace IntraBank.Controllers.Login
         {
             
             // Validate it before checking it. 
-
+            
 
             // Check it against database.
 

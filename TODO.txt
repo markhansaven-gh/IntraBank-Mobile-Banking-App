@@ -19,6 +19,17 @@
         + Register authentication and   CHECK
             services in Program.cs.
         + Finish LoginController.       
+
+            ++ Inject PasswordHashingService and JWTService alongside 
+                the database context.
+            ++ Let [ApiController] validate the DTO attributes automatically.
+            ++ Find the UserAccount by UserAccountLoginName using SingleOrDefaultAsync.
+            ++ If the account is missing, return 401 Unauthorized.
+            ++ Call PasswordHashingService.VerifyPassword(...).
+            ++ If verification fails, return the same generic 401 response—this avoids revealing whether a username exists.
+            ++ Call JWTService.GenerateToken(foundUserAccount).
+            ++ Return the resulting ResponseLoginDTO with 200 OK.
+
         + Add [Authorize] to a test 
             endpoint.
         + Test login in Postman.
