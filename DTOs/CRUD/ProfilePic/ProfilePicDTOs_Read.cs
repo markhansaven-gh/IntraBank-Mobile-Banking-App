@@ -1,4 +1,4 @@
-namespace IntraBank.DTOs.ProfilePic
+namespace IntraBank.DTOs.CRUD.ProfilePic
 {
     public class ProfilePicDTOs_Read
     {

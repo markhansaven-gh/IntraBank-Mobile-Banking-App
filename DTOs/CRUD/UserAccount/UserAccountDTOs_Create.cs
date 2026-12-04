@@ -1,15 +1,19 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace IntraBank.DTOs.UserAccount
+namespace IntraBank.DTOs.CRUD.UserAccount
 {
-    public class UserAccountDTOs_Update
+    
+    public class UserAccountDTOs_Create
     {
+        
         [Required]
         [MaxLength(255)]
         public string UserAccountLoginName { get; set; } = String.Empty;
 
         [Required]
-        [MaxLength(128)]
+        [MaxLength(510)]
         public string PasswordStringNotHashed { get; set; } = String.Empty;
+
     }
+
 }

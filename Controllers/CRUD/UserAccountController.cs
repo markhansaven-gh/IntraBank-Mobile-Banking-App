@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using IntraBank.Models;
 using IntraBank.Data;
-using IntraBank.DTOs.UserAccount;
+using IntraBank.DTOs.CRUD.UserAccount;
 using IntraBank.Services.Validation.UserAccount;
 using IntraBank.Services.Hashing;
 

@@ -1,5 +1,5 @@
 using IntraBank.Data;
-using IntraBank.DTOs.BankAccount;
+using IntraBank.DTOs.CRUD.BankAccount;
 using IntraBank.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

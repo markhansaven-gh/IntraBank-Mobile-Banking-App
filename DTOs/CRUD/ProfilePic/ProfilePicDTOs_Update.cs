@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace IntraBank.DTOs.ProfilePic
+namespace IntraBank.DTOs.CRUD.ProfilePic
 {
-    public class ProfilePicDTOs_Create
+    public class ProfilePicDTOs_Update
     {
         [Required]
         [MaxLength(2040)]

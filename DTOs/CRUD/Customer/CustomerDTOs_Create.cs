@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace IntraBank.DTOs.Customer
+namespace IntraBank.DTOs.CRUD.Customer
 {
     
 

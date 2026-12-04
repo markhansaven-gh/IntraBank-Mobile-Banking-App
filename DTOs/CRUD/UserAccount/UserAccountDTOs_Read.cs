@@ -1,4 +1,4 @@
-namespace IntraBank.DTOs.UserAccount
+namespace IntraBank.DTOs.CRUD.UserAccount
 {
     public class UserAccountDTOs_Read
     {
