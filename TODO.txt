@@ -16,9 +16,9 @@
             service.                    CHECK
         + Create the JWT configuration. CHECK
         + Create the JWT token service. CHECK
-        + Register authentication and   CURRENT TODO
+        + Register authentication and   CHECK
             services in Program.cs.
-        + Finish LoginController.
+        + Finish LoginController.       
         + Add [Authorize] to a test 
             endpoint.
         + Test login in Postman.
