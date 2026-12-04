@@ -15,8 +15,8 @@
             to the existing hashing 
             service.                    CHECK
         + Create the JWT configuration. CHECK
-        + Create the JWT token service.
-        + Register authentication and 
+        + Create the JWT token service. CHECK
+        + Register authentication and   CURRENT TODO
             services in Program.cs.
         + Finish LoginController.
         + Add [Authorize] to a test 
