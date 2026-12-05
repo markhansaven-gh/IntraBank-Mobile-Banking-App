@@ -1,28 +1,79 @@
 <main>
   <h1>Create Account</h1>
 
-  <form>
+  <form [formGroup]="createAccountForm" (ngSubmit)="onSubmit()">
     <div>
       <label for="customer-name">Customer Name</label>
-      <input id="customer-name" name="customerName" type="text" autocomplete="name" required />
+      <input
+        id="customer-name"
+        type="text"
+        autocomplete="name"
+        formControlName="customerName"
+      />
+      @if (
+        createAccountForm.controls.customerName.hasError('required') &&
+        createAccountForm.controls.customerName.touched
+      ) {
+        <p>Customer Name is required.</p>
+      }
     </div>
 
     <div>
       <label for="username">Username</label>
-      <input id="username" name="username" type="text" autocomplete="username" required />
+      <input
+        id="username"
+        type="text"
+        autocomplete="username"
+        formControlName="username"
+      />
+      @if (
+        createAccountForm.controls.username.hasError('required') &&
+        createAccountForm.controls.username.touched
+      ) {
+        <p>Username is required.</p>
+      }
     </div>
 
     <div>
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="new-password" required />
+      <input
+        id="password"
+        type="password"
+        autocomplete="new-password"
+        formControlName="password"
+      />
+      @if (
+        createAccountForm.controls.password.hasError('required') &&
+        createAccountForm.controls.password.touched
+      ) {
+        <p>Password is required.</p>
+      }
     </div>
 
     <div>
       <label for="confirm-password">Re-type Password</label>
-      <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required />
+      <input
+        id="confirm-password"
+        type="password"
+        autocomplete="new-password"
+        formControlName="confirmPassword"
+      />
+      @if (
+        createAccountForm.controls.confirmPassword.hasError('required') &&
+        createAccountForm.controls.confirmPassword.touched
+      ) {
+        <p>Please re-type your password.</p>
+      } @else if (
+        createAccountForm.hasError('passwordsDoNotMatch') &&
+        createAccountForm.controls.confirmPassword.touched
+      ) {
+        <p>The passwords must match.</p>
+      }
     </div>
 
-    <button type="submit">Submit</button>
+    <button type="submit" [disabled]="createAccountForm.invalid">
+      Submit
+    </button>
   </form>
 
   <a routerLink="/login">Back to Login</a>

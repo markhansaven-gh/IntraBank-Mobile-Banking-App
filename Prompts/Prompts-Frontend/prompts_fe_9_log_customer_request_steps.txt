@@ -1,0 +1,10 @@
+-------------------------------------------------------
+
+Add detailed console logging to the Create Account onSubmit function
+so each stage of the test Customer HTTP request can be followed in the
+Firefox Developer Tools console.
+
+Log form validation, request construction, request dispatch, the
+successful response, completion, and errors. Do not log passwords.
+
+-------------------------------------------------------
