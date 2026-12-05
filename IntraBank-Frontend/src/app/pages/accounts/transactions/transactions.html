@@ -1,0 +1,31 @@
+<header>
+  <nav aria-label="Account navigation">
+    <a routerLink="/profile">Profile</a>
+    <span aria-hidden="true"> | </span>
+    <a routerLink="/login">Sign Out</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Account Transactions for Bank Account: ...12345</h1>
+
+  <div class="transaction-grid" role="table" aria-label="Account transactions">
+    <div class="transaction-grid-row transaction-grid-header" role="row">
+      <span role="columnheader">Account Transaction ID</span>
+      <span role="columnheader">Amount</span>
+      <span role="columnheader">Time It Happened</span>
+      <span role="columnheader">Description</span>
+      <span role="columnheader">Tracking Number</span>
+    </div>
+
+    <div class="transaction-grid-row" role="row">
+      <span role="cell">10001</span>
+      <span role="cell">$125.00</span>
+      <span role="cell">2026-12-01 10:30 AM</span>
+      <span role="cell">Sample transaction descript...</span>
+      <span role="cell">TRK-123456</span>
+    </div>
+  </div>
+
+  <a routerLink="/accounts">Back To Account Overview</a>
+</main>

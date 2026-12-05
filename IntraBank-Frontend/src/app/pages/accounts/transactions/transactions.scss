@@ -1,0 +1,7 @@
+.transaction-grid-row {
+  display: flex;
+}
+
+.transaction-grid-row > * {
+  flex: 1;
+}

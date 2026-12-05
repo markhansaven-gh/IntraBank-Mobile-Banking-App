@@ -1,0 +1,7 @@
+.account-grid-row {
+  display: flex;
+}
+
+.account-grid-row > * {
+  flex: 1;
+}

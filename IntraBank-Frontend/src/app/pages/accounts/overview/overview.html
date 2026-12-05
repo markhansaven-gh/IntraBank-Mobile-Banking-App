@@ -1,0 +1,32 @@
+<header>
+  <nav aria-label="Account navigation">
+    <a routerLink="/profile">Profile</a>
+    <span aria-hidden="true"> | </span>
+    <a routerLink="/login">Sign Out</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Account Overview</h1>
+
+  <div class="account-grid" role="table" aria-label="Bank accounts">
+    <div class="account-grid-row account-grid-header" role="row">
+      <span role="columnheader">Account ID</span>
+      <span role="columnheader">Account Type</span>
+    </div>
+
+    <div class="account-grid-row" role="row">
+      <span role="cell">
+        <a routerLink="/accounts/12345/transactions">...12345</a>
+      </span>
+      <span role="cell">Checking</span>
+    </div>
+
+    <div class="account-grid-row" role="row">
+      <span role="cell">
+        <a routerLink="/accounts/67890/transactions">...67890</a>
+      </span>
+      <span role="cell">Savings</span>
+    </div>
+  </div>
+</main>
