@@ -15,8 +15,6 @@ namespace IntraBank.Models
 
         public DateTime TimeCreated { get; set; } = DateTime.UtcNow;
 
-        
-
     }
 
 }

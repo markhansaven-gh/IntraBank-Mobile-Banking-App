@@ -13,6 +13,7 @@ namespace IntraBank.Models
         [Required]
         [MinLength(3)]
         [MaxLength(255)]
+        // Allows letters, numbers, periods, underscores, and hyphens only.
         [RegularExpression(
             @"^[A-Za-z0-9._-]+$",
             ErrorMessage = "The login name contains invalid characters.")]
