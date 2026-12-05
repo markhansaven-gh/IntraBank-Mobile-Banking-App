@@ -1,0 +1,18 @@
+-------------------------------------------------------
+
+Create TypeScript interfaces for the account-creation API data.
+Organize them in a separate folder so they are easy to find.
+
+Include the request and response data for:
+
+- Customer creation
+- User-account creation
+- Profile-picture creation
+
+For now, account creation will assign one random profile picture from
+the ten images available in the backend wwwroot folder. Uploading a
+custom image from the user's computer will be added later.
+
+Only create the interfaces in this step.
+
+-------------------------------------------------------
