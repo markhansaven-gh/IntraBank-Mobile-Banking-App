@@ -1,7 +1,3 @@
-.account-grid-row {
-  display: flex;
-}
+@use '../../../../styles/overview-page';
 
-.account-grid-row > * {
-  flex: 1;
-}
+@include overview-page.styles;
