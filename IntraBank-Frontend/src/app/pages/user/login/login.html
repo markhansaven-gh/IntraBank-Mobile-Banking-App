@@ -1,10 +1,10 @@
-<main class="login-page">
-  <section class="login-card" aria-labelledby="login-heading">
-    <div class="logo-container">
+<main class="auth-page">
+  <section class="auth-card" aria-label="Login">
+    <div class="auth-logo-container">
       <img
         src="http://localhost:5170/svgicons/intrabank-logo.svg"
         alt="IntraBank"
-        class="logo"
+        class="auth-logo"
       />
     </div>
 
@@ -21,7 +21,7 @@
     }
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-      <div class="form-field">
+      <div class="auth-form-field">
         <label for="username">Username</label>
         <input
           id="username"
@@ -38,7 +38,7 @@
         }
       </div>
 
-      <div class="form-field">
+      <div class="auth-form-field">
         <label for="password">Password</label>
         <input
           id="password"
@@ -56,7 +56,7 @@
       </div>
 
       <button
-        class="login-button"
+        class="auth-button"
         type="submit"
         [disabled]="loginForm.invalid || isSubmitting()"
       >
@@ -64,7 +64,7 @@
       </button>
     </form>
 
-    <p class="create-account-link">
+    <p class="auth-footer">
       New to IntraBank?
       <a routerLink="/create-account">Create an account</a>
     </p>

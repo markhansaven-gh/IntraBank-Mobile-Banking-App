@@ -1,3 +1,76 @@
+@use '../../../../styles/auth-page';
+
+@include auth-page.styles;
+
+.profile-card {
+  width: min(100%, 32rem);
+}
+
+.profile-status {
+  margin: 1rem 0 1.5rem;
+  color: var(--light-color-background);
+  text-align: center;
+}
+
+.profile-picture-container {
+  display: grid;
+  margin-bottom: 1.75rem;
+  place-items: center;
+}
+
+.profile-picture {
+  width: 9rem;
+  height: 9rem;
+  border: 0.3rem solid var(--light-color-background);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0.9rem 2rem rgba(4, 3, 31, 0.35);
+}
+
+.profile-details {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0 0 1.75rem;
+}
+
+.profile-detail {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(213, 233, 237, 0.18);
+  border-radius: 0.65rem;
+  background: rgba(182, 216, 240, 0.08);
+  text-align: center;
+}
+
+dt {
+  color: var(--light-color-background);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0;
+  color: var(--light-color);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
 .read-only-value {
-  color: grey;
+  color: rgba(213, 233, 237, 0.68);
+}
+
+.profile-button {
+  display: grid;
+  width: 100%;
+  color: var(--dark-color);
+  text-align: center;
+  text-decoration: none;
+  place-items: center;
+}
+
+.profile-button:hover {
+  color: var(--light-color);
 }

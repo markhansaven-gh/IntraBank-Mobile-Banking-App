@@ -1,24 +1,45 @@
-<main>
-  <h1>Profile</h1>
+<main class="auth-page">
+  <section class="auth-card profile-card" aria-labelledby="profile-heading">
+    <div class="auth-logo-container">
+      <img
+        src="http://localhost:5170/svgicons/intrabank-logo.svg"
+        alt="IntraBank"
+        class="auth-logo"
+      />
+    </div>
 
-  @if (isLoading()) {
-    <p>Loading profile...</p>
-  } @else if (errorMessage()) {
-    <div role="alert">{{ errorMessage() }}</div>
-  } @else if (userProfile(); as profile) {
-    <img
-      [src]="profileImageURL()"
-      [alt]="profile.customerName + ' profile picture'"
-    />
+    <h1 id="profile-heading" class="auth-heading">Your Profile</h1>
 
-    <dl>
-      <dt>Customer Name</dt>
-      <dd>{{ profile.customerName }}</dd>
+    @if (isLoading()) {
+      <p class="profile-status" role="status">Loading profile...</p>
+    } @else if (errorMessage()) {
+      <div class="message message-error" role="alert">
+        {{ errorMessage() }}
+      </div>
+    } @else if (userProfile(); as profile) {
+      <div class="profile-picture-container">
+        <img
+          class="profile-picture"
+          [src]="profileImageURL()"
+          [alt]="profile.customerName + ' profile picture'"
+        />
+      </div>
 
-      <dt>Username</dt>
-      <dd class="read-only-value">{{ profile.userAccountLoginName }}</dd>
-    </dl>
-  }
+      <dl class="profile-details">
+        <div class="profile-detail">
+          <dt>Customer Name</dt>
+          <dd>{{ profile.customerName }}</dd>
+        </div>
 
-  <a routerLink="/accounts">Go To Account Overview</a>
+        <div class="profile-detail">
+          <dt>Username</dt>
+          <dd class="read-only-value">{{ profile.userAccountLoginName }}</dd>
+        </div>
+      </dl>
+    }
+
+    <a class="auth-button profile-button" routerLink="/accounts">
+      Go To Account Overview
+    </a>
+  </section>
 </main>

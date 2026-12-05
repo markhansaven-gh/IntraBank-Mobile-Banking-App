@@ -1,1 +1,7 @@
+@use '../../../../styles/auth-page';
 
+@include auth-page.styles;
+
+.create-account-card {
+  width: min(100%, 34rem);
+}
