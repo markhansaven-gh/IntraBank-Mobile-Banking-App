@@ -7,12 +7,27 @@ IntraBank is my mock up mobile banking app that is serving as my final portfolio
 - `IntraBank-Backend` contains the ASP.NET Core Web API.
 - `IntraBank-Frontend` contains the Angular application.
 
+## Features
+
+- /admin endpoint allows you to modify data by adding bank accounts (personal or savings) to user accounts.
+- /login with authentication, which when logged in gets you a JWT token which stores to sessionStorage.
+- /overview for viewing your useraccounts bankaccounts.
+- /transactions for viewing your bankaccounts transactions.
+
 ## Run the Backend
 
 ```bash
 cd IntraBank-Backend
 dotnet run
 ```
+
+## Tools Used
+
+- VS Code
+- ASP.NET Core with Controllers / WebAPI
+- Postman
+- Angular
+- Firefox Dev Tools
 
 ## The Creation Process
 
@@ -44,4 +59,9 @@ to understand every part that the agent output.
    Throughout the project, I should note that any use of agentic AI I made sure to 
 read through, understand how the code worked, and test.
 
+## Other Comments
+
+   This is a simple web app project, there are still quite a lot of features to implement
+before it could be considered a scalable banking application. This is a simple app that
+is a demonstration of a simple foundation for what could become something larger.
    
