@@ -1,5 +1,8 @@
 export interface UserAccountResponse {
+  customerID: string;
+  customerName: string;
   userAccountID: string;
-  customerItBelongsToID: string;
   userAccountLoginName: string;
+  profilePicID: string;
+  imageURL: string;
 }

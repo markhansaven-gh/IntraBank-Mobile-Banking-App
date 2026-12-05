@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   AbstractControl,
   FormControl,
@@ -10,8 +10,8 @@ import {
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import {
-  CreateCustomerRequest,
-  CustomerResponse,
+  CreateUserAccountRequest,
+  UserAccountResponse,
 } from '../../../interfaces/account-creation';
 
 // The user must type the password twice, so 
@@ -77,43 +77,79 @@ export class CreateAccount {
 
     console.log('[Create Account] Step 3: The form is valid.');
     console.log(
-      '[Create Account] Step 4: Reading the Customer Name from the form.',
-      { customerName: this.createAccountForm.controls.customerName.value },
+      '[Create Account] Step 4: Reading the account information from the form.',
     );
 
-    const createCustomerRequest: CreateCustomerRequest = {
-      name: this.createAccountForm.controls.customerName.value,
+    const createUserAccountRequest: CreateUserAccountRequest = {
+      customerName: this.createAccountForm.controls.customerName.value,
+      userAccountLoginName: this.createAccountForm.controls.username.value,
+      passwordStringNotHashed: this.createAccountForm.controls.password.value,
     };
 
     console.log(
       '[Create Account] Step 5: Created the request body.',
-      createCustomerRequest,
+      {
+        customerName: createUserAccountRequest.customerName,
+        userAccountLoginName:
+          createUserAccountRequest.userAccountLoginName,
+        passwordStringNotHashed: '[hidden]',
+      },
     );
     console.log(
       '[Create Account] Step 6: Sending POST request to the backend.',
-      { url: 'http://localhost:5170/api/Customers' },
+      { url: 'http://localhost:5170/api/create-account' },
     );
 
     this.http
-      .post<CustomerResponse>(
-        'http://localhost:5170/api/Customers',
-        createCustomerRequest,
+      .post<UserAccountResponse>(
+        'http://localhost:5170/api/create-account',
+        createUserAccountRequest,
       )
       .subscribe({
-        next: (createdCustomer) => {
+        next: (createdAccount) => {
           console.log(
             '[Create Account] Step 7: The backend returned a successful response.',
-            createdCustomer,
+            createdAccount,
           );
-          console.log('[Create Account] Created Customer ID:', createdCustomer.customerID);
-          console.log('[Create Account] Created Customer Name:', createdCustomer.name);
-          console.log('[Create Account] Created At:', createdCustomer.timeCreated);
+          console.log(
+            '[Create Account] Created Customer ID:',
+            createdAccount.customerID,
+          );
+          console.log(
+            '[Create Account] Created User Account ID:',
+            createdAccount.userAccountID,
+          );
+          console.log(
+            '[Create Account] Assigned Profile Picture:',
+            createdAccount.imageURL,
+          );
         },
-        error: (error) => {
+        error: (error: HttpErrorResponse) => {
           console.error(
-            '[Create Account] Request failed. The customer was not created.',
+            '[Create Account] Request failed. No account was created.',
             error,
           );
+
+          if (error.status === 0) {
+            console.error(
+              '[Create Account] The frontend could not reach the backend.',
+            );
+          } else if (error.status === 400) {
+            console.error(
+              '[Create Account] The backend rejected invalid account data.',
+              error.error,
+            );
+          } else if (error.status === 409) {
+            console.error(
+              '[Create Account] That username is already in use.',
+              error.error,
+            );
+          } else {
+            console.error(
+              `[Create Account] Backend error ${error.status}.`,
+              error.error,
+            );
+          }
         },
         complete: () => {
           console.log('[Create Account] Step 8: The HTTP request completed.');
