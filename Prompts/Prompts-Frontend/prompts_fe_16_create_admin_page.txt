@@ -1,0 +1,23 @@
+Now I need you to create a new page on the front end....
+
+accounts/
+user/
+
+So we need an
+
+admin/
+
+And in this admin, we need to be able to add, remove transactions and accounts from a user.
+
+This one needs:
+
+Select Customer
+
+Then it will list their user account, all of that, but then
+
+We need to be able to have forms so that we can create:
+
+1) Custom bank accounts
+2) custom transactions for those bank accounts.
+
+IntraBank-Frontend/src/app/pages/admin

@@ -1,0 +1,185 @@
+<header>
+  <nav aria-label="Admin navigation">
+    <a routerLink="/accounts">Account Overview</a>
+    <span aria-hidden="true"> | </span>
+    <button type="button" (click)="signOut()">Sign Out</button>
+  </nav>
+</header>
+
+<main>
+  <h1>Administration</h1>
+
+  @if (errorMessage()) {
+    <div role="alert">{{ errorMessage() }}</div>
+  }
+
+  @if (successMessage()) {
+    <div role="status">{{ successMessage() }}</div>
+  }
+
+  <section>
+    <h2>Select Customer</h2>
+
+    @if (isLoadingCustomers()) {
+      <p>Loading customers...</p>
+    } @else {
+      <label for="customer">Customer</label>
+      <select
+        id="customer"
+        [formControl]="customerControl"
+        (change)="selectCustomer()"
+      >
+        <option value="">Select a customer</option>
+        @for (customer of customers(); track customer.customerID) {
+          <option [value]="customer.customerID">
+            {{ customer.customerName }} — {{ customer.userAccountLoginName ?? 'No user account' }}
+          </option>
+        }
+      </select>
+    }
+  </section>
+
+  @if (selectedCustomer(); as customer) {
+    <section>
+      <h2>Customer and User Account</h2>
+      <dl>
+        <dt>Customer Name</dt>
+        <dd>{{ customer.customerName }}</dd>
+        <dt>Customer ID</dt>
+        <dd>{{ customer.customerID }}</dd>
+        <dt>Customer Created</dt>
+        <dd>{{ customer.customerTimeCreated | date: 'medium' }}</dd>
+        <dt>User Account Login</dt>
+        <dd>{{ customer.userAccountLoginName ?? 'No user account' }}</dd>
+        <dt>User Account ID</dt>
+        <dd>{{ customer.userAccountID ?? 'No user account' }}</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Create Bank Account</h2>
+      <form [formGroup]="bankAccountForm" (ngSubmit)="createBankAccount()">
+        <label for="bank-account-type">Bank Account Type</label>
+        <select
+          id="bank-account-type"
+          formControlName="bankAccountType"
+        >
+          <option value="Checking">Checking</option>
+          <option value="Savings">Savings</option>
+        </select>
+        <button type="submit" [disabled]="bankAccountForm.invalid">
+          Create Bank Account
+        </button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Bank Accounts</h2>
+      @if (isLoadingAccounts()) {
+        <p>Loading bank accounts...</p>
+      } @else if (bankAccounts().length === 0) {
+        <p>This customer has no bank accounts.</p>
+      } @else {
+        <ul>
+          @for (bankAccount of bankAccounts(); track bankAccount.bankAccountID) {
+            <li>
+              {{ bankAccount.bankAccountType }} — {{ bankAccount.bankAccountID }}
+              <button
+                type="button"
+                (click)="removeBankAccount(bankAccount.bankAccountID)"
+              >
+                Remove Account
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section>
+      <h2>Create and Manage Transactions</h2>
+      @if (bankAccounts().length === 0) {
+        <p>Create a bank account before adding transactions.</p>
+      } @else {
+        <form [formGroup]="transactionForm" (ngSubmit)="createTransaction()">
+          <div>
+            <label for="transaction-bank-account">Bank Account</label>
+            <select
+              id="transaction-bank-account"
+              formControlName="bankAccountID"
+              (change)="selectBankAccount()"
+            >
+              <option value="">Select a bank account</option>
+              @for (bankAccount of bankAccounts(); track bankAccount.bankAccountID) {
+                <option [value]="bankAccount.bankAccountID">
+                  {{ bankAccount.bankAccountType }} — {{ bankAccount.bankAccountID }}
+                </option>
+              }
+            </select>
+          </div>
+
+          <div>
+            <label for="transaction-amount">Amount</label>
+            <input
+              id="transaction-amount"
+              type="number"
+              step="0.01"
+              formControlName="amount"
+            />
+          </div>
+
+          <div>
+            <label for="transaction-description">Description</label>
+            <input
+              id="transaction-description"
+              type="text"
+              formControlName="description"
+            />
+          </div>
+
+          <div>
+            <label for="transaction-tracking-number">Tracking Number</label>
+            <input
+              id="transaction-tracking-number"
+              type="text"
+              formControlName="trackingNumber"
+            />
+            <button type="button" (click)="generateTrackingNumber()">
+              Generate Tracking Number
+            </button>
+          </div>
+
+          <button type="submit" [disabled]="transactionForm.invalid">
+            Create Transaction
+          </button>
+        </form>
+      }
+
+      @if (selectedBankAccountID()) {
+        <h3>Transactions</h3>
+        @if (isLoadingTransactions()) {
+          <p>Loading transactions...</p>
+        } @else if (transactions().length === 0) {
+          <p>This bank account has no transactions.</p>
+        } @else {
+          <ul>
+            @for (transaction of transactions(); track transaction.accountTransactionID) {
+              <li>
+                {{ transaction.amount | currency }} —
+                {{ transaction.description }} —
+                {{ transaction.timeItHappened | date: 'medium' }} —
+                {{ transaction.trackingNumber }}
+                <button
+                  type="button"
+                  (click)="removeTransaction(transaction.accountTransactionID)"
+                >
+                  Remove Transaction
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </section>
+  }
+</main>

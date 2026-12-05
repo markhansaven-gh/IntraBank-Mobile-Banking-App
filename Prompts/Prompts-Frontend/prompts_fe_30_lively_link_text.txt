@@ -1,0 +1,1 @@
+Use --lively-color for the entire link text—the anchor elements, not only their underlines.
