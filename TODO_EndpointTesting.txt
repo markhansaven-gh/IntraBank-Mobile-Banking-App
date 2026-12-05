@@ -1,0 +1,550 @@
+
+------------------------------------------------------
+
+Tested Endpoints:
+
+  CHECK  1. CustomersController          -> GET     /api/Customers/{id}
+  CHECK  2. UserAccountController        -> GET     /api/UserAccount/{id}
+  CHECK  3. ProfilePicController         -> GET     /api/ProfilePic/{id}
+  CHECK  4. BankAccountController        -> GET     /api/BankAccount/{id}
+  CHECK  5. AccountTransactionController -> GET     /api/AccountTransaction/{id}
+
+  CHECK  6. CustomersController          -> PUT     /api/Customers/{id}
+  CHECK  7. UserAccountController        -> PUT     /api/UserAccount/{id}
+  CHECK  8. ProfilePicController         -> PUT     /api/ProfilePic/{id}
+  CHECK  9. BankAccountController        -> PUT     /api/BankAccount/{id}
+  CHECK  10. AccountTransactionController -> PUT     /api/AccountTransaction/{id}
+
+  CHECK  11. LoginController              -> POST    /api/Login
+  CHECK  12. LoginController              -> GET     /api/Login/authorized-test
+                                      Valid JWT:   expect 200 OK
+  CHECK  13. LoginController              -> GET     /api/Login/authorized-test
+                                      Missing JWT: expect 401 Unauthorized
+  CHECK  14. LoginController              -> GET     /api/Login/authorized-test
+                                      Invalid JWT: expect 401 Unauthorized
+
+  ------------------------------------------------------
+
+  Still needs testing:
+
+ 15. AccountTransactionController -> DELETE  /api/AccountTransaction/{id}
+ 16. ProfilePicController         -> DELETE  /api/ProfilePic/{id}
+ 17. BankAccountController        -> DELETE  /api/BankAccount/{id}
+ 18. UserAccountController        -> DELETE  /api/UserAccount/{id}
+ 19. CustomersController          -> DELETE  /api/Customers/{id}
+
+ 20. CustomersController          -> POST    /api/Customers
+ 21. UserAccountController        -> POST    /api/UserAccount/{customerId}
+ 22. ProfilePicController         -> POST    /api/ProfilePic/{userAccountId}
+ 23. BankAccountController        -> POST    /api/BankAccount/{customerId}
+ 24. AccountTransactionController -> POST    /api/AccountTransaction/{bankAccountId}
+
+
+------------------------------------------------------
+
+OUTPUT BACK
+===========
+
+IntraBank Postman Endpoint Testing Plan
+======================================
+
+Testing order: READ, UPDATE, DELETE, CREATE (RUDC)
+
+Base URL:
+http://localhost:5170
+
+Start the API before testing:
+
+dotnet run
+
+For POST and PUT requests, select:
+
+Body -> raw -> JSON
+
+This plan uses literal GUIDs from the development seeding script. The seeded
+data is disposable and will be changed or deleted during these tests.
+
+
+==================================================
+SECTION 1: READ ENDPOINTS
+==================================================
+
+
+1. READ CUSTOMER - CHECK
+----------------
+
+Controller:
+Controllers/CRUD/CustomersController.cs
+
+Request:
+GET http://localhost:5170/api/Customers/10000000-0000-0000-0000-000000000002
+
+Expected result:
+200 OK with Alicia Morgan's customer record.
+
+
+2. READ USER ACCOUNT - CHECK
+--------------------
+
+Controller:
+Controllers/CRUD/UserAccountController.cs
+
+Request:
+GET http://localhost:5170/api/UserAccount/20000000-0000-0000-0000-000000000002
+
+Expected result:
+200 OK with Alicia Morgan's user account.
+
+The password and password hash must not appear in the response.
+
+
+3. READ PROFILE PICTURE - CHECK
+-----------------------
+
+Controller:
+Controllers/CRUD/ProfilePicController.cs
+
+Request:
+GET http://localhost:5170/api/ProfilePic/30000000-0000-0000-0000-000000000002
+
+Expected result:
+200 OK with Alicia Morgan's profile picture record.
+
+
+4. READ BANK ACCOUNT - CHECK
+--------------------
+
+Controller:
+Controllers/CRUD/BankAccountController.cs
+
+Request:
+GET http://localhost:5170/api/BankAccount/40000000-0000-0000-0000-000000000003
+
+Expected result:
+200 OK with Alicia Morgan's checking account.
+
+
+5. READ ACCOUNT TRANSACTION - CHECK
+---------------------------
+
+Controller:
+Controllers/CRUD/AccountTransactionController.cs
+
+Request:
+GET http://localhost:5170/api/AccountTransaction/50000000-0000-0000-0000-000000000008
+
+Expected result:
+200 OK with Alicia Morgan's first seeded transaction.
+
+
+==================================================
+SECTION 2: UPDATE ENDPOINTS
+==================================================
+
+
+6. UPDATE CUSTOMER - CHECK
+------------------
+
+Controller:
+Controllers/CRUD/CustomersController.cs
+
+Request:
+PUT http://localhost:5170/api/Customers/10000000-0000-0000-0000-000000000002
+
+JSON body:
+
+{
+  "name": "Alicia Morgan Postman Test"
+}
+
+Expected result:
+200 OK with the updated customer name.
+
+
+7. UPDATE USER ACCOUNT - CHECK
+----------------------
+
+Controller:
+Controllers/CRUD/UserAccountController.cs
+
+Request:
+PUT http://localhost:5170/api/UserAccount/20000000-0000-0000-0000-000000000002
+
+JSON body:
+
+{
+  "userAccountLoginName": "alicia.postman",
+  "passwordStringNotHashed": "UpdatedTest!2026"
+}
+
+Expected result:
+200 OK with the updated login name.
+
+
+8. UPDATE PROFILE PICTURE - CHECK
+-------------------------
+
+Controller:
+Controllers/CRUD/ProfilePicController.cs
+
+Request:
+PUT http://localhost:5170/api/ProfilePic/30000000-0000-0000-0000-000000000002
+
+JSON body:
+
+{
+  "imageURL": "/profile-images/ProfilePic_OmarHaddad.webp"
+}
+
+Expected result:
+200 OK with the updated image URL.
+
+
+9. UPDATE BANK ACCOUNT - CHECK
+----------------------
+
+Controller:
+Controllers/CRUD/BankAccountController.cs
+
+Request:
+PUT http://localhost:5170/api/BankAccount/40000000-0000-0000-0000-000000000003
+
+JSON body:
+
+{
+  "bankAccountType": "Savings"
+}
+
+Expected result:
+200 OK with the bank account type changed to Savings.
+
+
+10. UPDATE ACCOUNT TRANSACTION - CHECK
+------------------------------
+
+Controller:
+Controllers/CRUD/AccountTransactionController.cs
+
+Request:
+PUT http://localhost:5170/api/AccountTransaction/50000000-0000-0000-0000-000000000008
+
+JSON body:
+
+{
+  "amount": 3500.75,
+  "description": "Updated transaction used for Postman endpoint testing.",
+  "trackingNumber": "POSTMAN-ALICIA-0008"
+}
+
+Expected result:
+200 OK with the updated transaction values.
+
+
+==================================================
+SECTION 3: LOGIN AND JWT ENDPOINTS
+==================================================
+
+
+11. LOGIN WITH THE UPDATED USER ACCOUNT - CHECK
+---------------------------------------
+
+Controller:
+Controllers/Login/LoginController.cs
+
+Request:
+POST http://localhost:5170/api/Login
+
+JSON body:
+
+{
+  "userAccountLoginName": "alicia.postman",
+  "passwordStringNotHashed": "UpdatedTest!2026"
+}
+
+Expected result:
+200 OK with a response containing accessToken, tokenType, expiresAtUtc,
+userAccountID, customerItBelongsToID, and userAccountLoginName.
+
+Copy only the accessToken value from the response.
+
+
+12. TEST THE AUTHORIZED 
+  ENDPOINT WITH A VALID TOKEN - 
+---------------------------------------------------
+
+Controller:
+Controllers/Login/LoginController.cs
+
+Request:
+GET http://localhost:5170/api/Login/authorized-test
+
+In Postman's Authorization tab:
+
+Type: Bearer Token
+Token: Paste the accessToken returned by the login request.
+
+Expected result:
+200 OK
+
+Expected response:
+Your JWT is valid. You reached a protected endpoint.
+
+
+13. TEST THE AUTHORIZED ENDPOINT WITHOUT A TOKEN - CHECK
+------------------------------------------------
+
+Request:
+GET http://localhost:5170/api/Login/authorized-test
+
+In Postman's Authorization tab, select No Auth.
+
+Expected result:
+401 Unauthorized
+
+
+14. TEST THE AUTHORIZED ENDPOINT WITH AN INVALID TOKEN - CHECK
+------------------------------------------------------
+
+Request:
+GET http://localhost:5170/api/Login/authorized-test
+
+Select Bearer Token and change several characters in the valid token.
+
+Expected result:
+401 Unauthorized
+
+
+==================================================
+SECTION 4: DELETE ENDPOINTS
+==================================================
+
+The Alicia Morgan records are used for the successful delete tests. All five
+of Alicia's transactions must be removed before her bank account can be
+deleted. Her related records must be removed before her customer can be
+deleted.
+
+
+15. DELETE ALICIA'S ACCOUNT TRANSACTIONS
+----------------------------------------
+
+Controller:
+Controllers/CRUD/AccountTransactionController.cs
+
+Send each of these requests:
+
+DELETE http://localhost:5170/api/AccountTransaction/50000000-0000-0000-0000-000000000008
+DELETE http://localhost:5170/api/AccountTransaction/50000000-0000-0000-0000-000000000009
+DELETE http://localhost:5170/api/AccountTransaction/50000000-0000-0000-0000-000000000010
+DELETE http://localhost:5170/api/AccountTransaction/50000000-0000-0000-0000-000000000011
+DELETE http://localhost:5170/api/AccountTransaction/50000000-0000-0000-0000-000000000012
+
+Expected result for every request:
+200 OK
+
+
+16. DELETE ALICIA'S PROFILE PICTURE
+-----------------------------------
+
+Controller:
+Controllers/CRUD/ProfilePicController.cs
+
+Request:
+DELETE http://localhost:5170/api/ProfilePic/30000000-0000-0000-0000-000000000002
+
+Expected result:
+200 OK
+
+
+17. DELETE ALICIA'S BANK ACCOUNT
+--------------------------------
+
+Controller:
+Controllers/CRUD/BankAccountController.cs
+
+Request:
+DELETE http://localhost:5170/api/BankAccount/40000000-0000-0000-0000-000000000003
+
+Expected result:
+200 OK
+
+This succeeds only after all five account transactions have been deleted.
+
+
+18. DELETE ALICIA'S USER ACCOUNT
+--------------------------------
+
+Controller:
+Controllers/CRUD/UserAccountController.cs
+
+Request:
+DELETE http://localhost:5170/api/UserAccount/20000000-0000-0000-0000-000000000002
+
+Expected result:
+200 OK
+
+
+19. DELETE ALICIA'S CUSTOMER RECORD
+-----------------------------------
+
+Controller:
+Controllers/CRUD/CustomersController.cs
+
+Request:
+DELETE http://localhost:5170/api/Customers/10000000-0000-0000-0000-000000000002
+
+Expected result:
+200 OK
+
+
+==================================================
+SECTION 5: CREATE ENDPOINTS
+==================================================
+
+Create testing is performed last. These requests use remaining seeded parent
+records where a parent GUID is required.
+
+
+20. CREATE CUSTOMER
+-------------------
+
+Controller:
+Controllers/CRUD/CustomersController.cs
+
+Request:
+POST http://localhost:5170/api/Customers
+
+JSON body:
+
+{
+  "name": "Postman Created Customer"
+}
+
+Expected result:
+200 OK with a newly generated customerID.
+
+
+21. PREPARE DANIEL'S CUSTOMER FOR USER-ACCOUNT CREATION
+-------------------------------------------------------
+
+Daniel's seeded customer already has a user account. Remove the existing
+profile picture and user account before testing the create endpoint.
+
+DELETE http://localhost:5170/api/ProfilePic/30000000-0000-0000-0000-000000000003
+DELETE http://localhost:5170/api/UserAccount/20000000-0000-0000-0000-000000000003
+
+Expected result for both requests:
+200 OK
+
+
+22. CREATE USER ACCOUNT
+-----------------------
+
+Controller:
+Controllers/CRUD/UserAccountController.cs
+
+Request:
+POST http://localhost:5170/api/UserAccount/10000000-0000-0000-0000-000000000003
+
+JSON body:
+
+{
+  "userAccountLoginName": "daniel.postman.created",
+  "passwordStringNotHashed": "PostmanCreate!2026"
+}
+
+Expected result:
+200 OK with a newly generated userAccountID.
+
+
+23. PREPARE MARCUS'S USER ACCOUNT FOR PROFILE-PICTURE CREATION
+-------------------------------------------------------------
+
+Marcus's seeded user account already has a profile picture. Remove it before
+testing the create endpoint.
+
+Request:
+DELETE http://localhost:5170/api/ProfilePic/30000000-0000-0000-0000-000000000005
+
+Expected result:
+200 OK
+
+
+24. CREATE PROFILE PICTURE
+--------------------------
+
+Controller:
+Controllers/CRUD/ProfilePicController.cs
+
+Request:
+POST http://localhost:5170/api/ProfilePic/20000000-0000-0000-0000-000000000005
+
+JSON body:
+
+{
+  "imageURL": "/profile-images/ProfilePic_GraceChen.webp"
+}
+
+Expected result:
+200 OK with a newly generated profilePicID.
+
+
+25. CREATE BANK ACCOUNT
+-----------------------
+
+Controller:
+Controllers/CRUD/BankAccountController.cs
+
+Request:
+POST http://localhost:5170/api/BankAccount/10000000-0000-0000-0000-000000000001
+
+JSON body:
+
+{
+  "bankAccountType": "Checking"
+}
+
+Expected result:
+200 OK with a newly generated bankAccountID.
+
+
+26. CREATE ACCOUNT TRANSACTION
+------------------------------
+
+Controller:
+Controllers/CRUD/AccountTransactionController.cs
+
+Request:
+POST http://localhost:5170/api/AccountTransaction/40000000-0000-0000-0000-000000000001
+
+JSON body:
+
+{
+  "amount": 125.50,
+  "description": "Transaction created during Postman endpoint testing.",
+  "trackingNumber": "POSTMAN-CREATE-0001"
+}
+
+Expected result:
+200 OK with a newly generated accountTransactionID.
+
+
+==================================================
+RESET THE DEVELOPMENT DATABASE AFTER TESTING
+==================================================
+
+IMPORTANT:
+
+The seeding script does not reset modified data by itself. If all seeded
+customers exist, it exits without restoring changed child records. If only
+some seeded customers exist, it deliberately throws an error because the
+seed data is partial.
+
+After completing these destructive tests, stop the API and rebuild the
+development database with:
+
+dotnet ef database drop --force
+dotnet ef database update
+dotnet run
+
+The final dotnet run command starts the API and runs the development seeding
+script against the newly recreated empty database.

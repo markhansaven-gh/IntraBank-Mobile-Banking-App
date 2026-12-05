@@ -1,0 +1,37 @@
+PROMPT
+======
+
+Alright, so now we look at all of our endpoints.
+
+For testing with Postman, can you write out:
+
+1. Our endpoints, each one to test.
+2. A single endpoint test for each endpoint that I can use to manually test
+   the endpoint.
+
+Here are the CRUD Controllers:
+
+Controllers/CRUD/AccountTransactionController.cs
+Controllers/CRUD/BankAccountController.cs
+Controllers/CRUD/CustomersController.cs
+Controllers/CRUD/ProfilePicController.cs
+Controllers/CRUD/UserAccountController.cs
+Controllers/Login/LoginController.cs
+
+The base URL is:
+http://localhost:5170
+
+Use the seeded database GUIDs directly. Organize the endpoint tests in RUDC
+order: Read, Update, Delete, and then Create. The seeded data is disposable.
+
+--------------
+
+NOTE: 
+
+I had to re-prompt it, as the agent didn't understand, that when I 
+said 'CRUD' and 'In Order' it thought, since 'C' or Create/Post will 
+create a new entry, and then we won't be able to post the Guid within 
+our 'TODO_EndPointTests.txt'. 
+
+---------------
+
