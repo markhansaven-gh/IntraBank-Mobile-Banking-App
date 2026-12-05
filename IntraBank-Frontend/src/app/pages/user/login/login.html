@@ -1,18 +1,53 @@
 <main>
   <h1>Login</h1>
 
-  <form>
+  @if (accountCreatedMessage()) {
+    <div role="status">{{ accountCreatedMessage() }}</div>
+  }
+
+  @if (errorMessage()) {
+    <div role="alert">{{ errorMessage() }}</div>
+  }
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
     <div>
       <label for="username">Username</label>
-      <input id="username" name="username" type="text" autocomplete="username" required />
+      <input
+        id="username"
+        type="text"
+        autocomplete="username"
+        formControlName="username"
+      />
+      @if (
+        loginForm.controls.username.hasError('required') &&
+        loginForm.controls.username.touched
+      ) {
+        <p>Username is required.</p>
+      }
     </div>
 
     <div>
       <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required />
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        formControlName="password"
+      />
+      @if (
+        loginForm.controls.password.hasError('required') &&
+        loginForm.controls.password.touched
+      ) {
+        <p>Password is required.</p>
+      }
     </div>
 
-    <button type="submit">Login</button>
+    <button
+      type="submit"
+      [disabled]="loginForm.invalid || isSubmitting()"
+    >
+      {{ isSubmitting() ? 'Logging in...' : 'Login' }}
+    </button>
   </form>
 
   <a routerLink="/create-account">Create Account</a>

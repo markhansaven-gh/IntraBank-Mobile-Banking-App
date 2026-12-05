@@ -1,0 +1,16 @@
+-------------------------------------------------------
+
+Completely implement the Login page.
+
+Convert the HTML to a reactive form with required Username and Password
+controls. Create separate TypeScript request and response interfaces
+matching the backend Login DTOs.
+
+On submit, POST the credentials to /api/Login. Display invalid input,
+invalid credentials, backend connection, and server errors on the page.
+On a successful response, store the JWT and returned account/session
+identifiers and navigate to the Account Overview route.
+
+Do not implement Account Overview data loading in this task.
+
+-------------------------------------------------------

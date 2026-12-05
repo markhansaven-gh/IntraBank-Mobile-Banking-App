@@ -1,6 +1,10 @@
 <main>
   <h1>Create Account</h1>
 
+  @if (errorMessage()) {
+    <div role="alert">{{ errorMessage() }}</div>
+  }
+
   <form [formGroup]="createAccountForm" (ngSubmit)="onSubmit()">
     <div>
       <label for="customer-name">Customer Name</label>

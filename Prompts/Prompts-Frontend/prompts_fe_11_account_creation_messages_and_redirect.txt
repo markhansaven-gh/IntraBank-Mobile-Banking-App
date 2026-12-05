@@ -1,0 +1,15 @@
+-------------------------------------------------------
+
+After successful account creation, redirect the user to the Login page
+and show a success message there. The message should appear only when
+the user has just created an account, not during ordinary navigation to
+Login.
+
+When account creation fails, remain on the Create Account page and show
+the backend or connection error in an on-page alert rather than only in
+the browser console.
+
+Use Angular signals for the displayed messages and a route query flag
+to identify a successful account-creation redirect.
+
+-------------------------------------------------------

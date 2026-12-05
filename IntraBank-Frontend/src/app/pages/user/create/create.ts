@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import {
   AbstractControl,
@@ -8,7 +8,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import {
   CreateUserAccountRequest,
   UserAccountResponse,
@@ -31,7 +31,12 @@ function passwordsMatch(form: AbstractControl,):
   styleUrl: './create.scss',
 })
 export class CreateAccount {
-  constructor(private readonly http: HttpClient) {}
+  errorMessage = signal<string | null>(null);
+
+  constructor(
+    private readonly http: HttpClient,
+    private readonly router: Router,
+  ) {}
 
   createAccountForm = new FormGroup(
     {
@@ -62,6 +67,8 @@ export class CreateAccount {
   // - - - - - - - - - - - - 
 
   onSubmit(): void {
+    this.errorMessage.set(null);
+
     console.log('[Create Account] Step 1: Submit event received.');
     console.log(
       '[Create Account] Step 2: Checking whether the form is valid.',
@@ -123,6 +130,13 @@ export class CreateAccount {
             '[Create Account] Assigned Profile Picture:',
             createdAccount.imageURL,
           );
+
+          // Navigate back to the login route (page module), 
+          // with accountCreated true, so it will display the successfully
+          // created account message.
+          void this.router.navigate(['/login'], {
+            queryParams: { accountCreated: 'true' },
+          });
         },
         error: (error: HttpErrorResponse) => {
           console.error(
@@ -131,20 +145,36 @@ export class CreateAccount {
           );
 
           if (error.status === 0) {
+            this.errorMessage.set(
+              'The account could not be created because the backend is unavailable.',
+            );
             console.error(
               '[Create Account] The frontend could not reach the backend.',
             );
           } else if (error.status === 400) {
+            this.errorMessage.set(
+              typeof error.error === 'string'
+                ? error.error
+                : 'The backend rejected the account information.',
+            );
             console.error(
               '[Create Account] The backend rejected invalid account data.',
               error.error,
             );
           } else if (error.status === 409) {
+            this.errorMessage.set(
+              typeof error.error === 'string'
+                ? error.error
+                : 'That username is already in use.',
+            );
             console.error(
               '[Create Account] That username is already in use.',
               error.error,
             );
           } else {
+            this.errorMessage.set(
+              'The account could not be created because of a server error.',
+            );
             console.error(
               `[Create Account] Backend error ${error.status}.`,
               error.error,
