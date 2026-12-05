@@ -293,6 +293,10 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# Angular build and tooling output
+.angular/
+dist/
+
 # Visual Studio 6 build log
 *.plg
 
