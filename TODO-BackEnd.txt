@@ -48,16 +48,3 @@
 
         + Write the Readme out in a completed form, can be simple 
             but should be professional and complete.
-
-----------------------------------------------------------------------
-
-    [ Front End ]
-    1. Create HTML/CSS pages, Login, Create Account, 
-                        Account Summary and Transaction Summary,
-                        Profile Page
-                        (use bootstrap and agentic AI to go faster for 
-                        this particular project)
-    2. Create Angular Project
-    3. Implement It
-
-----------------------------------------------------------------------

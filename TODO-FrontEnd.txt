@@ -1,0 +1,45 @@
+Front-End Work Plan
+===================
+
+1. Create basic page components
+--------------------------------
+
+Build each page with simple, unstyled HTML:
+
+[x] Login
+[ ] Create Account
+[ ] Profile
+[ ] Account Overview
+[ ] Account Transactions
+
+2. Implement login flow
+-----------------------
+
+[ ] Connect the login form to the authentication logic
+[ ] Validate the submitted credentials
+[ ] Display a simple error for failed login attempts
+[ ] Redirect successful logins to Account Overview
+[ ] Protect account pages from unauthenticated access
+[ ] Add logout functionality
+
+3. Style the application
+------------------------
+
+After the pages and login flow work:
+
+[ ] Spend approximately two hours styling the application
+[ ] Keep styling separate from functionality
+[ ] Use agentic AI for targeted styling assistance
+
+4. Review and understand the code
+---------------------------------
+
+[ ] Read through the completed codebase line by line
+[ ] Identify how components, routing, services, and authentication connect
+[ ] Add comments to a handful of important functions
+[ ] Rewrite or explain any code that is unclear
+[ ] Test the complete user flow manually
+
+Target flow:
+
+Login -> Account Overview -> Profile / Transactions -> Logout

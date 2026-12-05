@@ -1,0 +1,91 @@
+ 
+-------------------------------------------------------
+ 
+        Please create the pages for this project, 
+    I do not want them styled just plain HTML 
+    so that we can work on functionality before 
+    moving onto styling later on.
+
+        The pages need to be: 
+
+        ++ USER ACCOUNT TYPE PAGE
+            + User Account - Login
+                A single form with a submit button: 
+                Username: []
+                Password: []
+                        Login (button)
+            + User Account - Create
+                Username: 
+                Password: 
+                Re-type Password: 
+                (Don't put profile pic here, but on submit we will simply assign 
+                    a random one from the wwwroot folder for now!)
+                    Submit (button)
+            + User Account - View Profile
+                Customer Name
+                UserName (in grey, must not be editable)
+                (no change password functionality necessary yet!)
+                Show Profile Picture here
+                Go To Account Overview (button)
+
+        ++ ACCOUNTS TYPE PAGE
+            + Account Overview
+                Navbar Links: 
+                    Profile (leads to profile page) | Sign Out
+                Table (use flex grid I think not archaeic html table!) < - Use some CSS here just for this!
+                    Loop Echo Bank Accounts
+                        ...12345 (last 5 of id) | bankaccounttype (checking / savings)
+                        (you click on the id link to be taken to Account Transactions page or that bank account id)
+            
+            ---- THIS PART IS IMPORTANT! ----
+            + Account Transactions
+                same Navbar Links for Account Overview
+
+                Header: "Account Transactions for Bank Account: {...12345 (last 5 of id)}
+
+                Table (use flex grid I think not archaeic html table!) < _ Use some CSS here just for this!
+                AccountTransactionID | Amount | TimeItHappened | Description (short so "{limitthesechars}" + "...") | TrackingNumber
+
+                Back To Account Overview (Button)
+
+
+NOTES: 
+    Profile isn't editable for now, just viewable, that functionality will 
+    'break the bank' app (pun intended).
+
+-------------------------------------------------------
+
+The folders need to be in app...
+
+
+app/pages/user       /login/        < - module names are here
+                     /create/
+                     /viewprofile/
+
+app/pages/accounts   /overview/
+                     /transactions/
+
+-------------------------------------------------------
+
+Don't do the styling now, but in the future we'll have 
+a top bar to the app that will have our intrabank svg logo
+at the top right. 
+
+-------------------------------------------------------
+
+HUGE NOTE: 
+    JUST layout the pages, DON'T ADD FUNCTIONALITY YET! I just 
+want to be able to test view each page. 
+
+
+-----------------------------------------------
+The Agentic AI gave me this advice, 
+    to make sure we route it properly:
+-----------------------------------------------
+onfigure Angular routes for every page, include 
+a default redirect to /login, and use placeholder 
+data where necessary so each page and navigation 
+link can be visually tested. Do not implement 
+authentication, form submission, API calls, or 
+database functionality.
+-----------------------------------------------
