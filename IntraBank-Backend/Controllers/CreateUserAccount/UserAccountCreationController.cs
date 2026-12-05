@@ -1,3 +1,17 @@
+
+
+// WARNING!!!!
+
+
+// For this small test app, we are creating 
+//  with this controller the Customer, then their UserAccount, 
+//  then their ProfilePic. 
+
+// In a real banking application, customer onboarding would normally
+//  be a separate process. Account registration would then connect the
+//  new UserAccount to an existing Customer record.
+
+
 using IntraBank.Data;
 using IntraBank.DTOs.CreateUserAccount;
 using IntraBank.Models;
