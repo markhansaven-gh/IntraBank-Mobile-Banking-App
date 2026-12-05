@@ -31,9 +31,10 @@ dotnet run
 
 ## The Creation Process
 
-    The project is meant to demonstrate what I've learned throughout attending HACC. 
+This project is meant to demonstrate what I've learned throughout attending HACC. 
+
 I also pick ASP.NET Core as I have my previous experience before going back to college
-in C#, mainly in collaborating on video games (I've shipped an Xbox video game using Unity). 
+in C#, mainly in collaborating on video games.
 
    The process of creating the app included creating the first design document, 
 then generating an ERD diagram and starting to lay out the models. 
