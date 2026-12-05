@@ -1,0 +1,18 @@
+-------------------------------------------------------
+
+Create one backend endpoint for retrieving the complete logged-in user
+profile so Angular does not need to send multiple requests or combine
+multiple payloads.
+
+Implement:
+
+- IntraBank-Backend/DTOs/RetrieveUserProfile/
+  RetrieveUserProfileDTO.cs
+- IntraBank-Backend/Controllers/RetrieveUserProfile/
+  RetrieveUserProfileController.cs
+
+The endpoint must require authorization, identify the UserAccount from
+the JWT, and return the Customer Name, User Account Login Name, and
+Profile Picture URL in one JSON payload.
+
+-------------------------------------------------------

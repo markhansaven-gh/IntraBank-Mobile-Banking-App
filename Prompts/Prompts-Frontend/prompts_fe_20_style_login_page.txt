@@ -1,0 +1,18 @@
+Alright great, now try to create the login page.
+
+Use these colors:
+
+:root {
+  --dark-color-background: #1b3c70
+  --light-color-background: #b6d8f0
+  --light-color: #d5e9ed
+  --dark-color: #04031f
+}
+
+You can try to use:
+
+IntraBank-Backend/wwwroot/svgicons/intrabank-logo.svg
+
+Use the dark color background for the background, use the light color for the text.
+
+Try to style the login page.

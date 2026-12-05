@@ -1,0 +1,17 @@
+-------------------------------------------------------
+
+Create the request DTO and POST endpoint for coordinated user-account
+creation in:
+
+- IntraBank-Backend/DTOs/CreateUserAccount/UserAccountCreationDTO.cs
+- IntraBank-Backend/Controllers/CreateUserAccount/
+  UserAccountCreationController.cs
+
+The endpoint should create the Customer, create the UserAccount with a
+validated and hashed password, randomly assign one of the profile
+pictures available in backend wwwroot, and save the related records
+together.
+
+Do not return the password or password hash.
+
+-------------------------------------------------------

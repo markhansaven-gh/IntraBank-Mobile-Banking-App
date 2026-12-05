@@ -3,13 +3,13 @@
 
 Tested Endpoints:
 
-  CHECK  1. CustomersController          -> GET     /api/Customers/{id}
+  CHECK  1. CustomerController           -> GET     /api/Customers/{id}
   CHECK  2. UserAccountController        -> GET     /api/UserAccount/{id}
   CHECK  3. ProfilePicController         -> GET     /api/ProfilePic/{id}
   CHECK  4. BankAccountController        -> GET     /api/BankAccount/{id}
   CHECK  5. AccountTransactionController -> GET     /api/AccountTransaction/{id}
 
-  CHECK  6. CustomersController          -> PUT     /api/Customers/{id}
+  CHECK  6. CustomerController           -> PUT     /api/Customers/{id}
   CHECK  7. UserAccountController        -> PUT     /api/UserAccount/{id}
   CHECK  8. ProfilePicController         -> PUT     /api/ProfilePic/{id}
   CHECK  9. BankAccountController        -> PUT     /api/BankAccount/{id}
@@ -31,9 +31,9 @@ Tested Endpoints:
  16. ProfilePicController         -> DELETE  /api/ProfilePic/{id}
  17. BankAccountController        -> DELETE  /api/BankAccount/{id}
  18. UserAccountController        -> DELETE  /api/UserAccount/{id}
- 19. CustomersController          -> DELETE  /api/Customers/{id}
+ 19. CustomerController           -> DELETE  /api/Customers/{id}
 
- 20. CustomersController          -> POST    /api/Customers
+ 20. CustomerController           -> POST    /api/Customers
  21. UserAccountController        -> POST    /api/UserAccount/{customerId}
  22. ProfilePicController         -> POST    /api/ProfilePic/{userAccountId}
  23. BankAccountController        -> POST    /api/BankAccount/{customerId}
@@ -74,7 +74,7 @@ SECTION 1: READ ENDPOINTS
 ----------------
 
 Controller:
-Controllers/CRUD/CustomersController.cs
+Controllers/CRUD/CustomerController.cs
 
 Request:
 GET http://localhost:5170/api/Customers/10000000-0000-0000-0000-000000000002
@@ -146,7 +146,7 @@ SECTION 2: UPDATE ENDPOINTS
 ------------------
 
 Controller:
-Controllers/CRUD/CustomersController.cs
+Controllers/CRUD/CustomerController.cs
 
 Request:
 PUT http://localhost:5170/api/Customers/10000000-0000-0000-0000-000000000002
@@ -387,7 +387,7 @@ Expected result:
 -----------------------------------
 
 Controller:
-Controllers/CRUD/CustomersController.cs
+Controllers/CRUD/CustomerController.cs
 
 Request:
 DELETE http://localhost:5170/api/Customers/10000000-0000-0000-0000-000000000002
@@ -408,7 +408,7 @@ records where a parent GUID is required.
 -------------------
 
 Controller:
-Controllers/CRUD/CustomersController.cs
+Controllers/CRUD/CustomerController.cs
 
 Request:
 POST http://localhost:5170/api/Customers

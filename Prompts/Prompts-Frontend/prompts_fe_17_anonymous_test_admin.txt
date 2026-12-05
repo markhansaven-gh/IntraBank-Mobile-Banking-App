@@ -1,0 +1,1 @@
+Can you just make it where admin doesn't require the JWT authentication for now so we can simply edit the database from it? That was the idea.

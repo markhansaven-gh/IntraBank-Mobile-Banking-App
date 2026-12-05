@@ -1,0 +1,1 @@
+Style the Create Account module in the same way as Login, sharing common styles between the two pages where possible.

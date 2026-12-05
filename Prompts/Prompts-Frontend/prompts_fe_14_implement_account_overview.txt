@@ -1,0 +1,16 @@
+-------------------------------------------------------
+
+Fully implement the Angular Account Overview page.
+
+Require the login information stored in session storage and redirect to
+Login when it is missing. Send the JWT Authorization header to the
+BankAccountsForCustomer endpoint and retrieve the logged-in customer's
+bank accounts.
+
+Create a matching response interface. Replace placeholder account rows
+with real data, display the last five characters of each account GUID,
+and route each account to its transaction page using the complete GUID.
+Include loading, empty, and error states. Make Sign Out clear the
+session and return to Login.
+
+-------------------------------------------------------

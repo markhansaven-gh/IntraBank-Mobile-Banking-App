@@ -1,0 +1,11 @@
+-------------------------------------------------------
+
+Split the account-creation TypeScript interfaces so that every
+interface is in its own clearly named file. The filename should closely
+match the interface name, making definitions such as
+CreateCustomerRequest easy to locate from the project files.
+
+Use conventional kebab-case Angular filenames and preserve simple
+imports through the account-creation index file.
+
+-------------------------------------------------------

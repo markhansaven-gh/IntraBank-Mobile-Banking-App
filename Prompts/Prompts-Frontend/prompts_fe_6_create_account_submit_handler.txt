@@ -1,0 +1,9 @@
+-------------------------------------------------------
+
+Connect the Create Account form submission to an onSubmit function.
+
+For now, the function should only print "test" to the browser's
+JavaScript console. Do not add any HTTP request or account-creation
+logic yet.
+
+-------------------------------------------------------

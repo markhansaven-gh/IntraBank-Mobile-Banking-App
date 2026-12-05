@@ -1,0 +1,1 @@
+Style IntraBank-Frontend/src/app/pages/user/viewprofile in the same way as the Login and Create Account pages.

@@ -1,0 +1,1 @@
+Use IntraBank-Frontend/src/styles/_overview-page.scss to style the Account Overview page with a mobile-first layout.

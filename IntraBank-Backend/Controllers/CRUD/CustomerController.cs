@@ -7,16 +7,17 @@ using IntraBank.Data;
 namespace IntraBank.Controllers.CRUD
 {
     
-    [Route("api/[controller]")]
+    // Keep the existing URL stable even though the controller is singular.
+    [Route("api/Customers")]
     [ApiController]
-    public class CustomersController : ControllerBase
+    public class CustomerController : ControllerBase
     {
         
         // Dependency Injection of services here...
 
         private readonly IntraBankDbContext _dbContext;
 
-        public CustomersController(IntraBankDbContext dbContext) // < - and here
+        public CustomerController(IntraBankDbContext dbContext) // < - and here
         {
             _dbContext = dbContext;
         }

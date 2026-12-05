@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 96 96"
+   role="img"
+   aria-labelledby="title description"
+   version="1.1"
+   id="svg4487"
+   sodipodi:docname="intrabank-ib-logo.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4491" />
+  <sodipodi:namedview
+     id="namedview4489"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="4.2291667"
+     inkscape:cx="15.014778"
+     inkscape:cy="48"
+     inkscape:window-width="1920"
+     inkscape:window-height="1004"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg4487" />
+  <title
+     id="title">IntraBank compact logo</title>
+  <desc
+     id="description">The letters IB beneath a small banking house roof.</desc>
+  <rect
+     x="4"
+     y="4"
+     width="88"
+     height="88"
+     rx="21"
+     fill="#12304A"
+     id="rect4477" />
+  <path
+     d="m 13.687021,35.383184 34.739054,-24.81361 34.739054,24.81361 z"
+     fill="#D7A643"
+     id="path4479"
+     style="fill:#1d8a8a;fill-opacity:1;stroke-width:1.24068" />
+  <path
+     d="m 19.890424,39.105225 h 57.071302 v 7.444083 H 19.890424 Z"
+     fill="#f7fafc"
+     id="path4481"
+     style="stroke-width:1.24068" />
+  <text
+     x="48.426075"
+     y="81.288368"
+     fill="#f7fafc"
+     font-family="Inter, Arial, sans-serif"
+     font-size="42.1831px"
+     font-weight="800"
+     letter-spacing="-1"
+     text-anchor="middle"
+     id="text4485"
+     style="stroke-width:1.24068">I<tspan
+   fill="#5fd0c8"
+   id="tspan4483"
+   style="stroke-width:1.53929">B</tspan></text>
+</svg>

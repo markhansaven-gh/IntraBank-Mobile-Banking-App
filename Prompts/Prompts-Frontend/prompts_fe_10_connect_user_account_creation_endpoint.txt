@@ -1,0 +1,15 @@
+-------------------------------------------------------
+
+Complete the Create Account frontend request so it matches the
+UserAccountCreationDTO expected by the backend.
+
+Send one POST request to /api/create-account containing Customer Name,
+User Account Login Name, and the non-hashed password. The backend will
+create the Customer, UserAccount, and random ProfilePic.
+
+Update the TypeScript request and response interfaces to match the
+endpoint. Log the successful response and handle the backend's invalid
+data, duplicate username, server, and network error cases in the
+browser console. Never log the password.
+
+-------------------------------------------------------

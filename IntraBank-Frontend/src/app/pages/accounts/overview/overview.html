@@ -1,0 +1,63 @@
+<div class="account-page">
+  <header class="account-topbar">
+    <a class="account-brand" routerLink="/accounts" aria-label="IntraBank account overview">
+      <img
+        src="http://localhost:5170/svgicons/intrabank-ib-logo.svg"
+        alt=""
+      />
+    </a>
+
+    <nav class="account-navigation" aria-label="Account navigation">
+      <a routerLink="/profile">Profile</a>
+      <button type="button" (click)="signOut()">Sign Out</button>
+    </nav>
+  </header>
+
+  <main class="account-content">
+    <header class="account-page-heading">
+      <h1>Account Overview</h1>
+      <p>Select an account to review its transaction history.</p>
+    </header>
+
+    @if (isLoading()) {
+      <p class="account-state" role="status">Loading bank accounts...</p>
+    } @else if (errorMessage()) {
+      <div class="account-state account-state-error" role="alert">
+        {{ errorMessage() }}
+      </div>
+    } @else if (bankAccounts().length === 0) {
+      <p class="account-state">No bank accounts were found.</p>
+    } @else {
+      <ul class="account-list" aria-label="Bank accounts">
+        @for (bankAccount of bankAccounts(); track bankAccount.bankAccountID) {
+          <li class="account-card">
+            <div class="account-card-heading">
+              <h2>Bank Account</h2>
+              <span class="account-type">
+                {{ bankAccount.bankAccountType }}
+              </span>
+            </div>
+
+            <div>
+              <p class="account-number-label">Account ending in</p>
+              <p class="account-number">
+                •••••{{ lastFiveCharacters(bankAccount.bankAccountID) }}
+              </p>
+            </div>
+
+            <a
+              class="account-action"
+              [routerLink]="[
+                '/accounts',
+                bankAccount.bankAccountID,
+                'transactions'
+              ]"
+            >
+              View Transactions
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  </main>
+</div>

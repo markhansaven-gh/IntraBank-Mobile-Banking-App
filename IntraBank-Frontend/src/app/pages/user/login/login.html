@@ -1,0 +1,72 @@
+<main class="auth-page">
+  <section class="auth-card" aria-label="Login">
+    <div class="auth-logo-container">
+      <img
+        src="http://localhost:5170/svgicons/intrabank-logo.svg"
+        alt="IntraBank"
+        class="auth-logo"
+      />
+    </div>
+
+    @if (accountCreatedMessage()) {
+      <div class="message message-success" role="status">
+        {{ accountCreatedMessage() }}
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="message message-error" role="alert">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="auth-form-field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          autocomplete="username"
+          formControlName="username"
+          placeholder="Enter your username"
+        />
+        @if (
+          loginForm.controls.username.hasError('required') &&
+          loginForm.controls.username.touched
+        ) {
+          <p class="validation-message">Username is required.</p>
+        }
+      </div>
+
+      <div class="auth-form-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+        @if (
+          loginForm.controls.password.hasError('required') &&
+          loginForm.controls.password.touched
+        ) {
+          <p class="validation-message">Password is required.</p>
+        }
+      </div>
+
+      <button
+        class="auth-button"
+        type="submit"
+        [disabled]="loginForm.invalid || isSubmitting()"
+      >
+        {{ isSubmitting() ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      New to IntraBank?
+      <a routerLink="/create-account">Create an account</a>
+    </p>
+  </section>
+</main>

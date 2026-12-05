@@ -13,7 +13,7 @@ namespace IntraBank.Models
         public Guid BankAccountItBelongsToID { get; set; }
 
         [Precision(18,2)]
-        public decimal Amount { get; set; }
+        public decimal Amount { get; set; } 
 
         public DateTime TimeItHappened { get; set; } = DateTime.UtcNow;
 

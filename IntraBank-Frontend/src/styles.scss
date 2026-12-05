@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --dark-color-background: #1b3c70;
+  --very-dark-color-background: #0d2347;
+  --light-color-background: #b6d8f0;
+  --light-color: #c5e9e9;
+  --dark-color: #04031f;
+  --lively-color: rgb(94, 196, 196);
+
+  --error-light-color: #ffd9d9;
+  --error-dark-color: rgba(115, 20, 35, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}

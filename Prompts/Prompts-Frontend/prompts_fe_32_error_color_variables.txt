@@ -1,0 +1,1 @@
+Store the existing red error colors as --error-light-color and --error-dark-color variables in :root, then update the login SCSS to use those variables.

@@ -25,6 +25,8 @@ public partial class Program
         app.UseHttpsRedirection();
         app.UseStaticFiles();
 
+        app.UseCors(AngularDevelopmentCorsPolicy);
+
         app.UseAuthentication();
         app.UseAuthorization();
 

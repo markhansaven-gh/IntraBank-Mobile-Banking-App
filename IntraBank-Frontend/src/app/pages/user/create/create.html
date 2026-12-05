@@ -1,0 +1,105 @@
+<main class="auth-page">
+  <section class="auth-card create-account-card" aria-labelledby="create-account-heading">
+    <div class="auth-logo-container">
+      <img
+        src="http://localhost:5170/svgicons/intrabank-logo.svg"
+        alt="IntraBank"
+        class="auth-logo"
+      />
+    </div>
+
+    @if (errorMessage()) {
+      <div class="message message-error" role="alert">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <form [formGroup]="createAccountForm" (ngSubmit)="onSubmit()">
+      <div class="auth-form-field">
+      <label for="customer-name">Customer Name</label>
+      <input
+        id="customer-name"
+        type="text"
+        autocomplete="name"
+        formControlName="customerName"
+        placeholder="Enter your full name"
+      />
+      @if (
+        createAccountForm.controls.customerName.hasError('required') &&
+        createAccountForm.controls.customerName.touched
+      ) {
+        <p class="validation-message">Customer Name is required.</p>
+      }
+      </div>
+
+      <div class="auth-form-field">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        type="text"
+        autocomplete="username"
+        formControlName="username"
+        placeholder="Choose a username"
+      />
+      @if (
+        createAccountForm.controls.username.hasError('required') &&
+        createAccountForm.controls.username.touched
+      ) {
+        <p class="validation-message">Username is required.</p>
+      }
+      </div>
+
+      <div class="auth-form-field">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        autocomplete="new-password"
+        formControlName="password"
+        placeholder="Create a password"
+      />
+      @if (
+        createAccountForm.controls.password.hasError('required') &&
+        createAccountForm.controls.password.touched
+      ) {
+        <p class="validation-message">Password is required.</p>
+      }
+      </div>
+
+      <div class="auth-form-field">
+      <label for="confirm-password">Re-type Password</label>
+      <input
+        id="confirm-password"
+        type="password"
+        autocomplete="new-password"
+        formControlName="confirmPassword"
+        placeholder="Enter your password again"
+      />
+      @if (
+        createAccountForm.controls.confirmPassword.hasError('required') &&
+        createAccountForm.controls.confirmPassword.touched
+      ) {
+        <p class="validation-message">Please re-type your password.</p>
+      } @else if (
+        createAccountForm.hasError('passwordsDoNotMatch') &&
+        createAccountForm.controls.confirmPassword.touched
+      ) {
+        <p class="validation-message">The passwords must match.</p>
+      }
+      </div>
+
+      <button
+        class="auth-button"
+        type="submit"
+        [disabled]="createAccountForm.invalid"
+      >
+        Create Account
+      </button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account?
+      <a routerLink="/login">Back to Login</a>
+    </p>
+  </section>
+</main>

@@ -1,0 +1,12 @@
+-------------------------------------------------------
+
+Fix and create the ASP.NET Core controller scaffold at:
+
+IntraBank-Backend/Controllers/CreateUserAccount/
+UserAccountCreationController.cs
+
+Use the correct MVC import, a project-consistent namespace,
+ControllerBase, and a clean account-creation API route. Only create the
+controller scaffold in this step; its POST action will be added next.
+
+-------------------------------------------------------

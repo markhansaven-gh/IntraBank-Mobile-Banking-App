@@ -1,0 +1,11 @@
+-------------------------------------------------------
+
+Add the simplest possible starting HTTP request to the Create Account
+form while the backend is running at http://localhost:5170.
+
+When the valid form is submitted, send the Customer Name to the
+backend and print the response to the browser's JavaScript console.
+This is only a starting test: do not create the user account or profile
+picture yet.
+
+-------------------------------------------------------

@@ -1,0 +1,20 @@
+-------------------------------------------------------
+
+Convert the Create Account HTML form to a reactive Angular form.
+
+In create.ts, define controls for:
+
+- Customer Name
+- Username
+- Password
+- Re-type Password
+
+Add validation for required values and matching passwords.
+
+Only implement the reactive form and validation in this step. Do not
+add form submission or HTTP request behavior yet.
+
+Follow-up: Name the password comparison function `passwordsMatch` so
+its purpose is easy to read.
+
+-------------------------------------------------------

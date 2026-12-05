@@ -1,0 +1,12 @@
+-------------------------------------------------------
+
+One step at a time: enable Angular HTTP by adding
+provideHttpClient() to app.config.ts.
+
+Commit the change with this message:
+
+Added provideHttpClient() to app.config.ts
+
+Then sync the branch.
+
+-------------------------------------------------------

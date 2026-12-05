@@ -1,0 +1,15 @@
+-------------------------------------------------------
+
+Fully implement the Angular View Profile page using the authorized
+Retrieve User Profile backend endpoint.
+
+If no JWT access token exists in session storage, assume the user is
+not logged in and redirect directly to Login. Otherwise, send the token
+in the Authorization header and retrieve the Customer Name, User
+Account Login Name, and Profile Picture URL in one request.
+
+Create a matching frontend interface. Display loading and error states,
+render the returned profile, redirect to Login for rejected tokens, and
+retain navigation back to Account Overview.
+
+-------------------------------------------------------

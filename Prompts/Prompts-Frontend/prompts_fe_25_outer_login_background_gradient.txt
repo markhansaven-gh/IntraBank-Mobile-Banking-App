@@ -1,0 +1,1 @@
+The very outer background behind the login panel needs to be a visible gradient.

@@ -1,0 +1,1 @@
+We need a darker, soft gradient for the background. It should be slightly darker than --dark-color-background, and that should be used for the very outer background.

@@ -1,0 +1,15 @@
+-------------------------------------------------------
+
+Fully implement the Angular Account Transactions page.
+
+Read the selected bank-account GUID from the route, require the stored
+JWT, and call the authorized TransactionsForBankAccount endpoint.
+Create a matching response interface and loop over the returned JSON
+array.
+
+Display the account's last five GUID characters in the heading. Show
+each transaction's ID, formatted amount, formatted time, shortened
+description, and tracking number. Include loading, empty, error, Back
+to Account Overview, Profile, and functional Sign Out behavior.
+
+-------------------------------------------------------

@@ -1,0 +1,25 @@
+-------------------------------------------------------
+
+1. Please enable CORS now in Angular.
+
+2. We need these controllers so we can GET data:
+
+IntraBank-Backend/Controllers/GET/BankAccountsForCustomerController.cs
+
+IntraBank-Backend/Controllers/GET/ProfilePictureForUserController.cs
+
+IntraBank-Backend/Controllers/GET/TransactionsForBankAccountController.cs
+
+3. Protect the endpoints with Authorize after writing them out.
+
+4. We will skip checking users can only access their own accounts and
+transactions for now.
+
+5. Please add Customer Name to the Create Account form.
+
+6. We will handle how account creation coordinates the customer, user
+account, and profile picture when we cross that bridge.
+
+Also provide a simple commit message for these changes.
+
+-------------------------------------------------------

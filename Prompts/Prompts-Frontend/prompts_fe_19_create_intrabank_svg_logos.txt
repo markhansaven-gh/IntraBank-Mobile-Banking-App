@@ -1,0 +1,3 @@
+Alright, so let's just start styling the login page.
+
+Firstly, we need an SVG icon. Can you generate that first? I would make two, actually: "IntraBank" that also has a little banking house icon, and then "IB" with the little house on that. Place those in wwwroot/svgicons/.

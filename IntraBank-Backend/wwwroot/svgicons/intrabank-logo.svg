@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 340 96"
+   role="img"
+   aria-labelledby="title description"
+   version="1.1"
+   id="svg16"
+   sodipodi:docname="intrabank-logo.svg"
+   width="340"
+   height="96"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs20" />
+  <sodipodi:namedview
+     id="namedview18"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="2.1755867"
+     inkscape:cx="308.65238"
+     inkscape:cy="69.406566"
+     inkscape:window-width="1920"
+     inkscape:window-height="1004"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg16" />
+  <title
+     id="title">IntraBank logo</title>
+  <desc
+     id="description">A banking house symbol followed by the name IntraBank.</desc>
+  <g
+     transform="translate(-0.91656395,8.2101428)"
+     id="g10">
+    <rect
+       width="80"
+       height="80"
+       rx="18"
+       fill="#12304a"
+       id="rect4"
+       x="8.706543"
+       y="0.70696777" />
+    <path
+       d="m 23.706545,27.216944 25,-17.9999989 24.999998,17.9999989 z"
+       fill="#d7a643"
+       id="path6"
+       style="fill:#1d8a8a;fill-opacity:1" />
+    <path
+       d="m 29.706545,30.216944 h 37.999998 v 6 H 29.706545 Z m 3,10 h 7 v 20 h -7 z m 12.5,0 h 7 v 20 h -7 z m 12.5,0 h 6.999998 v 20 h -6.999998 z m -30,22 h 41.999998 v 6 H 27.706545 Z"
+       fill="#f7fafc"
+       id="path8" />
+  </g>
+  <text
+     x="96.044197"
+     y="63.008156"
+     fill="#12304a"
+     font-family="Inter, Arial, sans-serif"
+     font-size="48px"
+     font-weight="700"
+     letter-spacing="-1.5"
+     id="text14"><tspan
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Kalapi;-inkscape-font-specification:'Kalapi Bold'"
+       id="tspan2520">Intra<tspan
+   style="fill:#1d8a8a;fill-opacity:1"
+   id="tspan2522">Bank</tspan></tspan></text>
+  <metadata
+     id="metadata960">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:title>IntraBank logo</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg>
