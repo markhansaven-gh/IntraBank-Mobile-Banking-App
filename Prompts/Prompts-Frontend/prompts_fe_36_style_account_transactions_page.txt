@@ -1,0 +1,1 @@
+Lastly, style IntraBank-Frontend/src/app/pages/accounts/transactions to match the mobile-first Account Overview page.

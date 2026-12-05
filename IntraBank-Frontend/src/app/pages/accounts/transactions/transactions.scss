@@ -1,7 +1,110 @@
-.transaction-grid-row {
-  display: flex;
+@use '../../../../styles/overview-page';
+
+@include overview-page.styles;
+
+.transactions-content {
+  width: min(100%, 62rem);
 }
 
-.transaction-grid-row > * {
-  flex: 1;
+.account-page-heading strong {
+  color: var(--light-color);
+  letter-spacing: 0.06em;
+}
+
+.transaction-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-card {
+  display: grid;
+  gap: 1.1rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(213, 233, 237, 0.22);
+  border-radius: 1rem;
+  background: rgba(4, 3, 31, 0.3);
+  box-shadow: 0 1rem 2.5rem rgba(4, 3, 31, 0.2);
+  backdrop-filter: blur(0.5rem);
+}
+
+.transaction-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.transaction-amount {
+  margin: 0;
+  color: var(--lively-color);
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
+.transaction-amount-negative {
+  color: var(--error-light-color);
+}
+
+time {
+  max-width: 10rem;
+  color: rgba(213, 233, 237, 0.65);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.transaction-description {
+  margin: 0;
+  color: var(--light-color);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.transaction-details {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+}
+
+.transaction-details > div {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(213, 233, 237, 0.14);
+}
+
+.transaction-details dt {
+  color: rgba(213, 233, 237, 0.62);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.transaction-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--light-color-background);
+  font-family: monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.transactions-back {
+  width: min(100%, 24rem);
+  margin: 2rem auto 0;
+}
+
+@media (min-width: 48rem) {
+  .transaction-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transaction-card {
+    padding: 1.5rem;
+  }
 }
