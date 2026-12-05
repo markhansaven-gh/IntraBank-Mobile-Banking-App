@@ -7,9 +7,24 @@ using Microsoft.AspNetCore.Identity;
 
 public partial class Program
 {
+    private const string AngularDevelopmentCorsPolicy =
+        "AngularDevelopmentCorsPolicy";
+
     private static void RegisterGeneralServices(
         WebApplicationBuilder builder)
     {
+        builder.Services.AddCors(options =>
+        {
+            options.AddPolicy(
+                AngularDevelopmentCorsPolicy,
+                policy => policy
+                    .WithOrigins(
+                        "http://localhost:4200",
+                        "https://localhost:4200")
+                    .AllowAnyHeader()
+                    .AllowAnyMethod());
+        });
+
         builder.Services.AddScoped<PasswordValidationService>();
         builder.Services.AddScoped<PasswordHashingService>();
         builder.Services.AddScoped<ProfilePicValidationService>();
